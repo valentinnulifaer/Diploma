@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% block title %}Панель менеджера{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .nav-link {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    color: var(--bs-secondary-color);
+  }
+
+  .nav-link.active {
+    color: var(--bs-primary);
+  }
+
+  .nav-link:hover {
+    color: var(--bs-primary);
+  }
+
+  .dashboard-card {
+    transition: transform 0.3s;
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .model-status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+  }
+
+  .model-status-active {
+    background-color: var(--bs-success);
+  }
+
+  .model-status-inactive {
+    background-color: var(--bs-danger);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('manager_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('model_list') }}">
+              <i class="bi bi-cpu me-2"></i>
+              ИИ-модели
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_analytics') }}">
+              <i class="bi bi-graph-up me-2"></i>
+              Аналитика
+            </a>
+          </li>
+        </ul>
+
+        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-body-secondary text-uppercase">
+          <span>Быстрые действия</span>
+        </h6>
+        <ul class="nav flex-column mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('create_model') }}">
+              <i class="bi bi-plus-circle me-2"></i>
+              Новая ИИ-модель
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Панель менеджера</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <a href="{{ url_for('create_model') }}" class="btn btn-sm btn-primary">
+            <i class="bi bi-plus-lg"></i> Новая ИИ-модель
+          </a>
+        </div>
+      </div>
+
+      <!-- Общая статистика -->
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card dashboard-card bg-primary-subtle h-100">
+            <div class="card-body d-flex align-items-center">
+              <div class="me-3">
+                <i class="bi bi-cpu fs-1"></i>
+              </div>
+              <div>
+                <h5 class="card-title">{{ models|length }}</h5>
+                <p class="card-text">ИИ-моделей</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card dashboard-card bg-success-subtle h-100">
+            <div class="card-body d-flex align-items-center">
+              <div class="me-3">
+                <i class="bi bi-file-text fs-1"></i>
+              </div>
+              <div>
+                <h5 class="card-title">{{ doc_count }}</h5>
+                <p class="card-text">Обучающих документов</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card dashboard-card bg-info-subtle h-100">
+            <div class="card-body d-flex align-items-center">
+              <div class="me-3">
+                <i class="bi bi-graph-up fs-1"></i>
+              </div>
+              <div>
+                <h5 class="card-title">{{ recent_stats|length }}</h5>
+                <p class="card-text">Недавних сессий обучения</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ваши ИИ-модели -->
+      <h2 class="h4 mb-3">Ваши ИИ-модели</h2>
+      <div class="table-responsive mb-4">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Статус</th>
+              <th>Название</th>
+              <th>Описание</th>
+              <th>Создана</th>
+              <th>Обновлена</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for model in models %}
+              <tr>
+                <td>
+                  <span class="model-status-indicator {{ 'model-status-active' if model.is_active else 'model-status-inactive' }}"></span>
+                  {{ 'Активна' if model.is_active else 'Неактивна' }}
+                </td>
+                <td>
+                  <a href="{{ url_for('model_detail', model_id=model.id) }}" class="text-decoration-none fw-bold">
+                    {{ model.name }}
+                  </a>
+                </td>
+                <td>{{ model.description|truncate(50) }}</td>
+                <td>{{ model.created_at.strftime('%d.%m.%Y') }}</td>
+                <td>{{ model.updated_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                <td>
+                  <div class="btn-group">
+                    <a href="{{ url_for('model_detail', model_id=model.id) }}" class="btn btn-sm btn-outline-primary">
+                      <i class="bi bi-eye"></i>
+                    </a>
+                    <a href="{{ url_for('edit_model', model_id=model.id) }}" class="btn btn-sm btn-outline-secondary">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <a href="{{ url_for('model_stats', model_id=model.id) }}" class="btn btn-sm btn-outline-info">
+                      <i class="bi bi-graph-up"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="text-center py-3">
+                  <p class="mb-0">Вы еще не создали ни одной ИИ-модели.</p>
+                  <a href="{{ url_for('create_model') }}" class="btn btn-primary btn-sm mt-2">
+                    Создать первую модель
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Недавняя статистика обучения -->
+      <h2 class="h4 mb-3">Недавняя активность обучения</h2>
+      <div class="row">
+        {% for stat in recent_stats %}
+          <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">{{ stat.model.name }}</h5>
+                <p class="card-text text-body-secondary">{{ stat.timestamp.strftime('%d.%m.%Y %H:%M') }}</p>
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span>Точность:</span>
+                  <span class="badge bg-{{ 'success' if stat.accuracy >= 0.8 else ('warning' if stat.accuracy >= 0.6 else 'danger') }}">
+                    {{ (stat.accuracy * 100)|int }}%
+                  </span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <span>Вопросов охвачено:</span>
+                  <span class="badge bg-primary">{{ stat.questions_covered }}</span>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent">
+                <a href="{{ url_for('model_stats', model_id=stat.model_id) }}" class="btn btn-sm btn-outline-primary">
+                  Подробности
+                </a>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div class="col-12">
+            <div class="alert alert-info">
+              <p class="mb-0">Активность обучения еще не зарегистрирована. Обучите модель, чтобы увидеть статистику.</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.0.1/dist/chart.umd.min.js"></script>
+{% endblock %}

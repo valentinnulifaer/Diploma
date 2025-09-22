@@ -1,0 +1,628 @@
+2025-04-02 13:12:22,170 - app - INFO - [user_register] New user registered: Legionger | User: None | IP: 127.0.0.1
+2025-04-02 13:12:55,101 - app - INFO - [chat_create] User created new chat: Try | User: 4 | IP: 127.0.0.1
+2025-04-02 13:17:17,107 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-02 13:31:06,411 - app - INFO - [user_register] New user registered: a | User: None | IP: 127.0.0.1
+2025-04-02 13:31:18,174 - app - INFO - [chat_create] User created new chat: New Chat | User: 5 | IP: 127.0.0.1
+2025-04-04 11:20:07,282 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-04 11:29:53,803 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-04 11:31:03,860 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-04 11:32:23,013 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-04 11:32:59,441 - app - INFO - [user_register] New user registered: b | User: None | IP: 127.0.0.1
+2025-04-04 11:33:02,418 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-04 11:33:26,024 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-04 11:35:44,145 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-04 11:35:50,574 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-04 11:45:51,970 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-04 11:46:48,143 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-04 11:46:58,255 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-04 11:47:06,340 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-04 15:34:00,588 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 11:50:27,017 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 11:50:31,625 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 11:51:30,459 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-06 13:38:33,794 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-06 13:52:41,752 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-06 13:52:51,820 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-06 14:17:28,691 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-06 14:17:33,888 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-06 14:50:36,975 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-06 14:51:30,152 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 14:51:49,799 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 14:52:03,423 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 14:52:20,652 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 14:52:28,694 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-06 14:53:44,809 - app - INFO - [admin_edit_user] Admin edited user: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 14:54:18,422 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 14:54:26,984 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-06 14:54:45,866 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-06 15:06:16,455 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 15:06:23,512 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 15:06:31,120 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 15:17:51,144 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 15:17:58,206 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-06 17:17:01,374 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-06 17:17:34,422 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 17:19:06,890 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250406_171906.zip | User: 5 | IP: 127.0.0.1
+2025-04-06 17:20:14,798 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 17:20:22,545 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-06 17:20:59,237 - app - INFO - [model_create] Manager created new AI model: Super Ai | User: 6 | IP: 127.0.0.1
+2025-04-06 17:21:28,563 - app - INFO - [model_train_document] Added training document 'Важное' to model 'Super Ai' | User: 6 | IP: 127.0.0.1
+2025-04-06 17:21:46,752 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-06 17:21:58,924 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 17:22:07,737 - app - INFO - [chat_create] User created new chat: New Chat | User: 4 | IP: 127.0.0.1
+2025-04-06 18:09:38,270 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-06 18:09:45,258 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 18:13:59,730 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 18:14:05,757 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-06 18:15:38,749 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-06 18:15:46,893 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-06 18:16:04,901 - app - INFO - [chat_create] User created new chat: New Chat | User: 5 | IP: 127.0.0.1
+2025-04-07 01:13:46,842 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-07 01:13:52,396 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 01:14:10,511 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 01:14:16,898 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 01:15:48,659 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 01:31:11,141 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 01:31:29,667 - app - INFO - [chat_delete] User deleted chat #3 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:31:32,416 - app - INFO - [chat_delete] User deleted chat #1 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:35:06,581 - app - INFO - [chat_create] User created new chat: Чатик | User: 4 | IP: 127.0.0.1
+2025-04-07 01:38:18,401 - app - INFO - [chat_archive] User archived chat #5 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:39:14,825 - app - INFO - [chat_archive] User archived chat #5 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:39:20,881 - app - INFO - [chat_archive] User archived chat #5 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:39:26,730 - app - INFO - [chat_archive] User archived chat #5 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:39:31,653 - app - INFO - [chat_archive] User archived chat #5 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:39:43,477 - app - INFO - [chat_archive] User archived chat #5 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:39:50,376 - app - INFO - [chat_create] User created new chat: Чатикс | User: 4 | IP: 127.0.0.1
+2025-04-07 01:40:36,428 - app - INFO - [chat_create] User created new chat: Бот | User: 4 | IP: 127.0.0.1
+2025-04-07 01:41:37,925 - app - INFO - [chat_delete] User deleted chat #6 | User: 4 | IP: 127.0.0.1
+2025-04-07 01:44:15,049 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 01:44:20,924 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-07 01:48:55,054 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250407_014855.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 01:53:21,182 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250407_015321.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 01:54:48,144 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-07 01:54:56,020 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 01:56:48,670 - app - INFO - [model_train_document] Added training document 'Доки' to model 'Super Ai' | User: 6 | IP: 127.0.0.1
+2025-04-07 01:56:54,634 - app - INFO - [model_delete_document] Deleted training document 'Доки' from model 'Super Ai' | User: 6 | IP: 127.0.0.1
+2025-04-07 02:01:59,111 - app - INFO - [model_create] Manager created new AI model: Goshan | User: 6 | IP: 127.0.0.1
+2025-04-07 02:03:33,075 - app - INFO - [model_train_document] Added training document 'Документ' to model 'Goshan' | User: 6 | IP: 127.0.0.1
+2025-04-07 06:17:35,219 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 06:20:06,934 - app - INFO - [user_register] New user registered: Legiongers | User: None | IP: 127.0.0.1
+2025-04-07 06:20:30,276 - app - INFO - [chat_create] User created new chat: Первое знакомство | User: 7 | IP: 127.0.0.1
+2025-04-07 06:21:38,093 - app - INFO - [chat_archive] User archived chat #8 | User: 7 | IP: 127.0.0.1
+2025-04-07 06:21:45,509 - app - INFO - [chat_archive] User archived chat #8 | User: 7 | IP: 127.0.0.1
+2025-04-07 06:21:57,489 - app - INFO - [chat_create] User created new chat: Привет | User: 7 | IP: 127.0.0.1
+2025-04-07 06:22:19,753 - app - INFO - [chat_create] User created new chat: Новая модель | User: 7 | IP: 127.0.0.1
+2025-04-07 06:22:26,489 - app - INFO - [chat_create] User created new chat: New Chat | User: 7 | IP: 127.0.0.1
+2025-04-07 06:22:31,226 - app - INFO - [chat_delete] User deleted chat #10 | User: 7 | IP: 127.0.0.1
+2025-04-07 06:22:35,209 - app - INFO - [chat_delete] User deleted chat #9 | User: 7 | IP: 127.0.0.1
+2025-04-07 06:22:41,878 - app - INFO - [user_logout] User logged out: Legiongers | User: 7 | IP: 127.0.0.1
+2025-04-07 06:22:48,677 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-07 06:23:45,101 - app - INFO - [admin_edit_user] Admin edited user: a | User: 5 | IP: 127.0.0.1
+2025-04-07 06:24:21,876 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250407_062421.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 06:24:29,819 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 06:24:37,669 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 06:25:18,128 - app - INFO - [model_create] Manager created new AI model: Dog | User: 6 | IP: 127.0.0.1
+2025-04-07 06:25:37,114 - app - INFO - [model_train_document] Added training document 'Важный документ' to model 'Dog' | User: 6 | IP: 127.0.0.1
+2025-04-07 06:25:42,134 - app - INFO - [model_training] Completed training for model 'Dog' | User: 6 | IP: 127.0.0.1
+2025-04-07 06:26:09,722 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 11:22:09,810 - app - INFO - [user_register] New user registered: Legiongerss | User: None | IP: 127.0.0.1
+2025-04-07 11:22:39,896 - app - INFO - [chat_create] User created new chat: Новый чат-бот | User: 8 | IP: 127.0.0.1
+2025-04-07 11:23:41,783 - app - INFO - [chat_archive] User archived chat #12 | User: 8 | IP: 127.0.0.1
+2025-04-07 11:24:01,434 - app - INFO - [chat_delete] User deleted chat #12 | User: 8 | IP: 127.0.0.1
+2025-04-07 11:24:05,319 - app - INFO - [chat_create] User created new chat: аа | User: 8 | IP: 127.0.0.1
+2025-04-07 11:24:25,488 - app - INFO - [chat_create] User created new chat: Новый бот | User: 8 | IP: 127.0.0.1
+2025-04-07 11:24:59,872 - app - INFO - [user_logout] User logged out: Legiongerss | User: 8 | IP: 127.0.0.1
+2025-04-07 11:26:52,757 - app - INFO - [user_register] New user registered: Legiongersss | User: None | IP: 127.0.0.1
+2025-04-07 11:27:16,351 - app - INFO - [chat_create] User created new chat: Чат-бот | User: 9 | IP: 127.0.0.1
+2025-04-07 11:28:19,967 - app - INFO - [chat_archive] User archived chat #15 | User: 9 | IP: 127.0.0.1
+2025-04-07 11:28:31,296 - app - INFO - [chat_delete] User deleted chat #15 | User: 9 | IP: 127.0.0.1
+2025-04-07 11:28:35,701 - app - INFO - [chat_create] User created new chat: аа | User: 9 | IP: 127.0.0.1
+2025-04-07 11:29:05,230 - app - INFO - [chat_create] User created new chat: Чат бот | User: 9 | IP: 127.0.0.1
+2025-04-07 11:29:12,403 - app - INFO - [chat_create] User created new chat: New Chat | User: 9 | IP: 127.0.0.1
+2025-04-07 11:29:19,681 - app - INFO - [chat_create] User created new chat: New Chat | User: 9 | IP: 127.0.0.1
+2025-04-07 11:29:34,239 - app - INFO - [user_logout] User logged out: Legiongersss | User: 9 | IP: 127.0.0.1
+2025-04-07 11:31:28,236 - app - INFO - [user_register] New user registered: Legiongerssss | User: None | IP: 127.0.0.1
+2025-04-07 11:31:51,171 - app - INFO - [chat_create] User created new chat: Чат бот | User: 10 | IP: 127.0.0.1
+2025-04-07 11:32:59,938 - app - INFO - [chat_archive] User archived chat #20 | User: 10 | IP: 127.0.0.1
+2025-04-07 11:33:19,346 - app - INFO - [chat_delete] User deleted chat #20 | User: 10 | IP: 127.0.0.1
+2025-04-07 11:33:22,978 - app - INFO - [chat_create] User created new chat: аа | User: 10 | IP: 127.0.0.1
+2025-04-07 11:33:34,306 - app - INFO - [chat_create] User created new chat: Чат боты | User: 10 | IP: 127.0.0.1
+2025-04-07 11:33:41,186 - app - INFO - [chat_create] User created new chat: Бот | User: 10 | IP: 127.0.0.1
+2025-04-07 11:33:51,601 - app - INFO - [chat_delete] User deleted chat #22 | User: 10 | IP: 127.0.0.1
+2025-04-07 11:33:54,383 - app - INFO - [chat_delete] User deleted chat #23 | User: 10 | IP: 127.0.0.1
+2025-04-07 11:33:57,034 - app - INFO - [user_logout] User logged out: Legiongerssss | User: 10 | IP: 127.0.0.1
+2025-04-07 11:34:05,288 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 11:34:57,416 - app - INFO - [admin_edit_user] Admin edited user: aa | User: 5 | IP: 127.0.0.1
+2025-04-07 11:35:06,728 - app - INFO - [admin_delete_user] Admin deleted user: Legiongersss | User: 5 | IP: 127.0.0.1
+2025-04-07 11:35:36,669 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250407_113536.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 11:35:39,537 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250407_113536.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 11:35:53,786 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-07 11:36:00,350 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 11:37:24,564 - app - INFO - [model_create] Manager created new AI model: ааaaa | User: 6 | IP: 127.0.0.1
+2025-04-07 11:37:50,568 - app - INFO - [model_train_document] Added training document 'Важный файл' to model 'ааaaa' | User: 6 | IP: 127.0.0.1
+2025-04-07 11:37:55,685 - app - INFO - [model_training] Completed training for model 'ааaaa' | User: 6 | IP: 127.0.0.1
+2025-04-07 11:39:18,177 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 11:41:36,917 - app - INFO - [user_register] New user registered: Legiongera | User: None | IP: 127.0.0.1
+2025-04-07 11:41:57,375 - app - INFO - [chat_create] User created new chat: Чат бот | User: 11 | IP: 127.0.0.1
+2025-04-07 11:42:59,219 - app - INFO - [chat_archive] User archived chat #24 | User: 11 | IP: 127.0.0.1
+2025-04-07 11:43:18,088 - app - INFO - [chat_delete] User deleted chat #24 | User: 11 | IP: 127.0.0.1
+2025-04-07 11:43:23,859 - app - INFO - [chat_create] User created new chat: aaa | User: 11 | IP: 127.0.0.1
+2025-04-07 11:43:37,550 - app - INFO - [chat_create] User created new chat: Чат бот новый | User: 11 | IP: 127.0.0.1
+2025-04-07 11:43:41,661 - app - INFO - [chat_create] User created new chat: ааа | User: 11 | IP: 127.0.0.1
+2025-04-07 11:43:51,534 - app - INFO - [chat_delete] User deleted chat #26 | User: 11 | IP: 127.0.0.1
+2025-04-07 11:43:54,040 - app - INFO - [chat_delete] User deleted chat #25 | User: 11 | IP: 127.0.0.1
+2025-04-07 11:43:56,320 - app - INFO - [chat_delete] User deleted chat #27 | User: 11 | IP: 127.0.0.1
+2025-04-07 11:43:58,100 - app - INFO - [user_logout] User logged out: Legiongera | User: 11 | IP: 127.0.0.1
+2025-04-07 11:44:12,921 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-07 11:44:51,785 - app - INFO - [admin_edit_user] Admin edited user: a | User: 5 | IP: 127.0.0.1
+2025-04-07 11:45:02,224 - app - INFO - [admin_delete_user] Admin deleted user: Legiongera | User: 5 | IP: 127.0.0.1
+2025-04-07 11:45:24,209 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250407_114524.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 11:45:29,245 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250407_114524.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 11:45:40,974 - app - INFO - [admin_delete_backup] Admin deleted backup #6 | User: 5 | IP: 127.0.0.1
+2025-04-07 11:45:45,398 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 11:45:51,455 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 11:46:55,741 - app - INFO - [model_create] Manager created new AI model: aaaa | User: 6 | IP: 127.0.0.1
+2025-04-07 11:47:19,268 - app - INFO - [model_train_document] Added training document 'Документ' to model 'aaaa' | User: 6 | IP: 127.0.0.1
+2025-04-07 11:47:24,057 - app - INFO - [model_training] Completed training for model 'aaaa' | User: 6 | IP: 127.0.0.1
+2025-04-07 11:47:49,761 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 11:47:57,192 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 11:48:02,951 - app - INFO - [chat_create] User created new chat: ff | User: 5 | IP: 127.0.0.1
+2025-04-07 11:48:07,571 - app - INFO - [chat_create] User created new chat: New Chat | User: 5 | IP: 127.0.0.1
+2025-04-07 13:47:33,021 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 13:48:37,726 - app - INFO - [chat_archive] User archived chat #7 | User: 4 | IP: 127.0.0.1
+2025-04-07 13:49:01,793 - app - INFO - [chat_archive] User archived chat #7 | User: 4 | IP: 127.0.0.1
+2025-04-07 13:49:58,229 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 13:50:03,613 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 13:50:12,997 - app - INFO - [chat_delete] User deleted chat #2 | User: 5 | IP: 127.0.0.1
+2025-04-07 13:50:15,330 - app - INFO - [chat_delete] User deleted chat #29 | User: 5 | IP: 127.0.0.1
+2025-04-07 13:50:17,719 - app - INFO - [chat_delete] User deleted chat #28 | User: 5 | IP: 127.0.0.1
+2025-04-07 13:50:19,692 - app - INFO - [chat_delete] User deleted chat #4 | User: 5 | IP: 127.0.0.1
+2025-04-07 13:53:44,935 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 13:53:51,876 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 13:56:07,285 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 13:56:14,624 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 13:56:19,675 - app - INFO - [chat_create] User created new chat: gg | User: 4 | IP: 127.0.0.1
+2025-04-07 13:56:23,300 - app - INFO - [chat_create] User created new chat: New Chat | User: 4 | IP: 127.0.0.1
+2025-04-07 14:38:55,858 - app - INFO - [chat_archive] User archived chat #30 | User: 4 | IP: 127.0.0.1
+2025-04-07 14:39:01,463 - app - INFO - [chat_archive] User archived chat #5 | User: 4 | IP: 127.0.0.1
+2025-04-07 14:39:03,913 - app - INFO - [chat_archive] User archived chat #5 | User: 4 | IP: 127.0.0.1
+2025-04-07 14:39:06,893 - app - INFO - [chat_archive] User archived chat #7 | User: 4 | IP: 127.0.0.1
+2025-04-07 14:39:19,858 - app - INFO - [chat_create] User created new chat: пп | User: 4 | IP: 127.0.0.1
+2025-04-07 14:39:33,206 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 14:39:42,834 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 14:41:23,612 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 14:41:32,147 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 14:43:56,512 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 14:44:02,384 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 14:44:54,241 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 14:54:10,130 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 14:54:56,967 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 17:01:10,252 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 17:01:19,734 - app - INFO - [chat_create] User created new chat: Чат бот | User: 4 | IP: 127.0.0.1
+2025-04-07 17:03:41,847 - app - INFO - [chat_archive] User archived chat #33 | User: 4 | IP: 127.0.0.1
+2025-04-07 17:03:49,684 - app - INFO - [chat_archive] User archived chat #30 | User: 4 | IP: 127.0.0.1
+2025-04-07 17:03:51,850 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 17:03:57,767 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 20:42:52,799 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 20:44:00,218 - app - INFO - [chat_create] User created new chat: New Chat | User: 4 | IP: 127.0.0.1
+2025-04-07 20:45:00,857 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 20:45:06,467 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 20:45:56,233 - app - INFO - [admin_edit_user] Admin edited user: Legiongers | User: 5 | IP: 127.0.0.1
+2025-04-07 20:45:58,475 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 20:46:10,611 - app - INFO - [user_login] User logged in: Legiongers | User: 7 | IP: 127.0.0.1
+2025-04-07 20:46:17,219 - app - INFO - [user_logout] User logged out: Legiongers | User: 7 | IP: 127.0.0.1
+2025-04-07 20:46:22,967 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 20:50:52,731 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 20:50:58,676 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 20:53:02,231 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 20:53:07,127 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 20:53:09,915 - app - INFO - [chat_create] User created new chat: New Chat | User: 4 | IP: 127.0.0.1
+2025-04-07 20:53:18,216 - app - INFO - [chat_create] User created new chat: аа | User: 4 | IP: 127.0.0.1
+2025-04-07 21:55:25,492 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 21:56:45,250 - app - INFO - [admin_edit_kb] Admin edited knowledge base item: Company Overviews | User: 5 | IP: 127.0.0.1
+2025-04-07 21:57:06,251 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 21:57:12,339 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 21:57:28,790 - app - INFO - [model_edit] Manager edited AI model: Super Ai | User: 6 | IP: 127.0.0.1
+2025-04-07 21:57:49,596 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 21:57:55,109 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 22:05:58,154 - app - INFO - [admin_upload_document] Admin uploaded document: txt | User: 5 | IP: 127.0.0.1
+2025-04-07 22:07:21,140 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 22:07:26,459 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 22:08:57,084 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 22:09:04,920 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 22:15:44,504 - app - INFO - [admin_create_user] Admin created new user: Legiongeraa | User: 5 | IP: 127.0.0.1
+2025-04-07 22:31:31,742 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-07 22:32:45,025 - app - INFO - [user_register] New user registered: Legiongersssssss | User: None | IP: 127.0.0.1
+2025-04-07 22:33:04,597 - app - INFO - [chat_create] User created new chat: Новый бот | User: 13 | IP: 127.0.0.1
+2025-04-07 22:33:57,041 - app - INFO - [chat_archive] User archived chat #37 | User: 13 | IP: 127.0.0.1
+2025-04-07 22:34:03,685 - app - INFO - [chat_archive] User archived chat #37 | User: 13 | IP: 127.0.0.1
+2025-04-07 22:34:07,168 - app - INFO - [chat_archive] User archived chat #37 | User: 13 | IP: 127.0.0.1
+2025-04-07 22:34:14,218 - app - INFO - [chat_delete] User deleted chat #37 | User: 13 | IP: 127.0.0.1
+2025-04-07 22:34:16,646 - app - INFO - [chat_create] User created new chat: авв | User: 13 | IP: 127.0.0.1
+2025-04-07 22:34:26,362 - app - INFO - [chat_create] User created new chat: aaa | User: 13 | IP: 127.0.0.1
+2025-04-07 22:34:56,259 - app - INFO - [user_logout] User logged out: Legiongersssssss | User: 13 | IP: 127.0.0.1
+2025-04-07 22:35:01,736 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 22:36:12,084 - app - INFO - [admin_edit_user] Admin edited user: Legiong | User: 5 | IP: 127.0.0.1
+2025-04-07 22:36:12,085 - app - INFO - [admin_change_role] Admin changed role for Legiong from user to manager | User: 5 | IP: 127.0.0.1
+2025-04-07 22:36:22,572 - app - INFO - [admin_edit_user] Admin edited user: Legiong | User: 5 | IP: 127.0.0.1
+2025-04-07 22:37:00,587 - app - INFO - [admin_create_kb] Admin created knowledge base item: ребят, как у вас дела? | User: 5 | IP: 127.0.0.1
+2025-04-07 22:37:20,375 - app - INFO - [admin_upload_document] Admin uploaded document: txt | User: 5 | IP: 127.0.0.1
+2025-04-07 22:37:39,378 - app - INFO - [admin_delete_document] Admin deleted document: txt | User: 5 | IP: 127.0.0.1
+2025-04-07 22:37:48,445 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250407_223748.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 22:37:53,331 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250407_223748.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 22:38:02,988 - app - INFO - [admin_delete_backup] Admin deleted backup #7 | User: 5 | IP: 127.0.0.1
+2025-04-07 22:38:20,891 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 22:38:27,308 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 22:39:26,878 - app - INFO - [model_create] Manager created new AI model: Model | User: 6 | IP: 127.0.0.1
+2025-04-07 22:39:49,021 - app - INFO - [model_train_document] Added training document 'sss' to model 'Model' | User: 6 | IP: 127.0.0.1
+2025-04-07 22:40:16,113 - app - INFO - [model_train_document] Added training document 'вв' to model 'Model' | User: 6 | IP: 127.0.0.1
+2025-04-07 22:40:18,727 - app - INFO - [model_training] Completed training for model 'Model' | User: 6 | IP: 127.0.0.1
+2025-04-07 22:40:50,192 - app - INFO - [model_edit] Manager edited AI model: Goshannn | User: 6 | IP: 127.0.0.1
+2025-04-07 22:41:24,596 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 22:43:48,979 - app - INFO - [user_register] New user registered: Legion | User: None | IP: 127.0.0.1
+2025-04-07 22:44:06,222 - app - INFO - [chat_create] User created new chat: Новый бот | User: 14 | IP: 127.0.0.1
+2025-04-07 22:44:57,887 - app - INFO - [chat_archive] User archived chat #40 | User: 14 | IP: 127.0.0.1
+2025-04-07 22:45:05,425 - app - INFO - [chat_archive] User archived chat #40 | User: 14 | IP: 127.0.0.1
+2025-04-07 22:45:08,287 - app - INFO - [chat_archive] User archived chat #40 | User: 14 | IP: 127.0.0.1
+2025-04-07 22:45:15,984 - app - INFO - [chat_delete] User deleted chat #40 | User: 14 | IP: 127.0.0.1
+2025-04-07 22:45:19,468 - app - INFO - [chat_create] User created new chat: ываыва | User: 14 | IP: 127.0.0.1
+2025-04-07 22:45:33,558 - app - INFO - [chat_create] User created new chat: Новый бот | User: 14 | IP: 127.0.0.1
+2025-04-07 22:46:19,469 - app - INFO - [user_logout] User logged out: Legion | User: 14 | IP: 127.0.0.1
+2025-04-07 22:46:26,201 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 22:47:15,261 - app - INFO - [admin_edit_user] Admin edited user: Legiongeeeeee | User: 5 | IP: 127.0.0.1
+2025-04-07 22:47:15,263 - app - INFO - [admin_change_role] Admin changed role for Legiongeeeeee from manager to admin | User: 5 | IP: 127.0.0.1
+2025-04-07 22:47:28,592 - app - INFO - [admin_edit_user] Admin edited user: Legiongeeeeee | User: 5 | IP: 127.0.0.1
+2025-04-07 22:48:08,066 - app - INFO - [admin_create_user] Admin created new user: Leg | User: 5 | IP: 127.0.0.1
+2025-04-07 22:48:37,492 - app - INFO - [admin_edit_kb] Admin edited knowledge base item: Customer Supportsss | User: 5 | IP: 127.0.0.1
+2025-04-07 22:48:59,431 - app - INFO - [admin_create_kb] Admin created knowledge base item: Ребят, у меня проблема | User: 5 | IP: 127.0.0.1
+2025-04-07 22:49:16,708 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250407_224916.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 22:49:22,241 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250407_224916.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 22:49:35,968 - app - INFO - [admin_delete_backup] Admin deleted backup #8 | User: 5 | IP: 127.0.0.1
+2025-04-07 22:50:07,636 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 22:55:27,302 - app - INFO - [user_register] New user registered: L | User: None | IP: 127.0.0.1
+2025-04-07 22:55:47,300 - app - INFO - [chat_create] User created new chat: Новый бот | User: 16 | IP: 127.0.0.1
+2025-04-07 22:56:41,073 - app - INFO - [chat_archive] User archived chat #43 | User: 16 | IP: 127.0.0.1
+2025-04-07 22:56:46,801 - app - INFO - [chat_archive] User archived chat #43 | User: 16 | IP: 127.0.0.1
+2025-04-07 22:56:48,480 - app - INFO - [chat_archive] User archived chat #43 | User: 16 | IP: 127.0.0.1
+2025-04-07 22:56:57,506 - app - INFO - [chat_delete] User deleted chat #43 | User: 16 | IP: 127.0.0.1
+2025-04-07 22:56:59,953 - app - INFO - [chat_create] User created new chat: ыыы | User: 16 | IP: 127.0.0.1
+2025-04-07 22:57:17,258 - app - INFO - [chat_create] User created new chat: Новый бот | User: 16 | IP: 127.0.0.1
+2025-04-07 22:57:52,295 - app - INFO - [user_logout] User logged out: L | User: 16 | IP: 127.0.0.1
+2025-04-07 22:57:57,854 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-07 22:58:44,642 - app - INFO - [admin_edit_user] Admin edited user: Leggg | User: 5 | IP: 127.0.0.1
+2025-04-07 22:58:44,644 - app - INFO - [admin_change_role] Admin changed role for Leggg from manager to user | User: 5 | IP: 127.0.0.1
+2025-04-07 22:58:51,699 - app - INFO - [admin_edit_user] Admin edited user: Leggg | User: 5 | IP: 127.0.0.1
+2025-04-07 22:58:54,120 - app - INFO - [admin_delete_user] Admin deleted user: Leggg | User: 5 | IP: 127.0.0.1
+2025-04-07 22:59:24,615 - app - INFO - [admin_create_user] Admin created new user: Legiongerssssssssss | User: 5 | IP: 127.0.0.1
+2025-04-07 23:00:00,701 - app - INFO - [admin_create_kb] Admin created knowledge base item: Ребят, у меня новая тема | User: 5 | IP: 127.0.0.1
+2025-04-07 23:00:06,722 - app - INFO - [admin_edit_kb] Admin edited knowledge base item: Ребят, у меня новая тема | User: 5 | IP: 127.0.0.1
+2025-04-07 23:00:09,905 - app - INFO - [admin_delete_kb] Admin deleted knowledge base item: Ребят, у меня новая тема | User: 5 | IP: 127.0.0.1
+2025-04-07 23:00:20,466 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250407_230020.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 23:00:25,473 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250407_230020.zip | User: 5 | IP: 127.0.0.1
+2025-04-07 23:00:38,328 - app - INFO - [admin_delete_backup] Admin deleted backup #9 | User: 5 | IP: 127.0.0.1
+2025-04-07 23:01:03,153 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-07 23:01:10,054 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-07 23:02:14,339 - app - INFO - [model_create] Manager created new AI model: Владислав | User: 6 | IP: 127.0.0.1
+2025-04-07 23:02:25,278 - app - INFO - [model_edit] Manager edited AI model: Владиславвв | User: 6 | IP: 127.0.0.1
+2025-04-07 23:02:53,808 - app - INFO - [model_train_document] Added training document 'Документ' to model 'Владиславвв' | User: 6 | IP: 127.0.0.1
+2025-04-07 23:02:55,959 - app - INFO - [model_training] Completed training for model 'Владиславвв' | User: 6 | IP: 127.0.0.1
+2025-04-07 23:03:30,792 - app - INFO - [model_edit] Manager edited AI model: Super Ai | User: 6 | IP: 127.0.0.1
+2025-04-07 23:03:35,609 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-07 23:03:50,241 - app - INFO - [user_login] User logged in: L | User: 16 | IP: 127.0.0.1
+2025-04-07 23:03:59,846 - app - INFO - [chat_create] User created new chat: New Chat | User: 16 | IP: 127.0.0.1
+2025-04-07 23:04:37,650 - app - INFO - [user_logout] User logged out: L | User: 16 | IP: 127.0.0.1
+2025-04-10 13:08:43,048 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-10 13:08:47,797 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-10 13:08:53,998 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-10 13:08:59,111 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-10 13:09:11,047 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-10 13:10:31,041 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-10 16:06:42,460 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-10 16:30:37,173 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-10 16:31:07,045 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-10 16:31:25,394 - app - INFO - [chat_delete] User deleted chat #35 | User: 4 | IP: 127.0.0.1
+2025-04-10 16:44:50,694 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-10 16:44:59,679 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-10 16:45:47,590 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-10 16:46:02,402 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-10 16:53:01,402 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-10 16:53:08,302 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-10 16:54:38,878 - app - INFO - [model_create] Manager created new AI model: bb | User: 6 | IP: 127.0.0.1
+2025-04-10 16:55:08,371 - app - INFO - [model_train_document] Added training document 'hh' to model 'bb' | User: 6 | IP: 127.0.0.1
+2025-04-10 16:55:10,037 - app - INFO - [model_training] Completed training for model 'bb' | User: 6 | IP: 127.0.0.1
+2025-04-10 16:55:23,607 - app - INFO - [model_edit] Manager edited AI model: bb | User: 6 | IP: 127.0.0.1
+2025-04-10 16:55:48,460 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-11 06:34:06,126 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-11 06:39:52,510 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-11 06:39:58,075 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 06:42:07,317 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 06:42:13,387 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-11 06:53:51,569 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-11 06:53:57,202 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 07:11:51,408 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 07:40:04,673 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 07:45:22,771 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 07:45:31,642 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-11 07:59:01,425 - app - INFO - [chat_create] User created new chat: New Chat | User: 5 | IP: 127.0.0.1
+2025-04-11 07:59:09,328 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-04-11 08:41:59,299 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-04-11 08:42:29,520 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-04-11 08:53:03,354 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-04-11 08:53:23,360 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-04-11 08:55:26,363 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-04-11 08:55:41,686 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-04-11 10:18:51,451 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 10:21:47,201 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 10:28:35,844 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 10:29:04,324 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 10:29:08,760 - app - INFO - [chat_create] User created new chat: New Chat | User: 4 | IP: 127.0.0.1
+2025-04-11 10:29:40,308 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 10:29:47,999 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-11 10:30:37,419 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250411_103037.zip | User: 5 | IP: 127.0.0.1
+2025-04-11 10:31:07,315 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250411_103037.zip | User: 5 | IP: 127.0.0.1
+2025-04-11 10:31:16,863 - app - INFO - [admin_restore_backup] Admin restored from backup: full_backup_20250411_103037.zip | User: 5 | IP: 127.0.0.1
+2025-04-11 10:33:59,167 - app - INFO - [admin_restore_backup] Admin restored from backup: full_backup_20250411_103037.zip | User: 5 | IP: 127.0.0.1
+2025-04-11 10:35:36,035 - app - INFO - [admin_restore_backup] Admin restored from backup: full_backup_20250407_014855.zip | User: 5 | IP: 127.0.0.1
+2025-04-11 10:36:22,326 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-11 10:36:35,349 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-11 10:39:06,880 - app - INFO - [model_create] Manager created new AI model: Владислав | User: 6 | IP: 127.0.0.1
+2025-04-11 10:39:19,311 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-11 10:39:30,033 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 10:39:53,554 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 10:40:15,005 - app - INFO - [user_register] New user registered: Legionger21321312 | User: None | IP: 127.0.0.1
+2025-04-11 10:42:18,455 - app - INFO - [chat_create] User created new chat: Бот | User: 18 | IP: 127.0.0.1
+2025-04-11 11:08:14,495 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 12:49:33,020 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 13:28:39,939 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 13:32:53,406 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-11 13:46:12,916 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 14:13:52,564 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 14:19:10,666 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 14:19:21,609 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 14:19:30,729 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 14:36:54,686 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 14:37:48,270 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-11 21:04:20,170 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-15 00:37:21,258 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-15 00:37:36,056 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-15 00:37:53,031 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-15 02:34:33,609 - app - INFO - [user_logout] User logged out: a | User: 5 | IP: 127.0.0.1
+2025-04-15 02:36:24,320 - app - INFO - [user_register] New user registered: Legiongerssssss | User: None | IP: 127.0.0.1
+2025-04-15 02:36:41,861 - app - INFO - [chat_create] User created new chat: Новый бот | User: 19 | IP: 127.0.0.1
+2025-04-15 02:37:30,741 - app - INFO - [chat_archive] User archived chat #68 | User: 19 | IP: 127.0.0.1
+2025-04-15 02:37:34,906 - app - INFO - [chat_archive] User archived chat #68 | User: 19 | IP: 127.0.0.1
+2025-04-15 02:37:37,129 - app - INFO - [chat_archive] User archived chat #68 | User: 19 | IP: 127.0.0.1
+2025-04-15 02:37:42,056 - app - INFO - [chat_delete] User deleted chat #68 | User: 19 | IP: 127.0.0.1
+2025-04-15 02:37:44,276 - app - INFO - [chat_create] User created new chat: Новый чат | User: 19 | IP: 127.0.0.1
+2025-04-15 02:37:48,979 - app - INFO - [chat_create] User created new chat: Новый чат | User: 19 | IP: 127.0.0.1
+2025-04-15 02:38:23,548 - app - INFO - [user_logout] User logged out: Legiongerssssss | User: 19 | IP: 127.0.0.1
+2025-04-15 02:38:29,288 - app - INFO - [user_login] User logged in: a | User: 5 | IP: 127.0.0.1
+2025-04-15 02:38:54,779 - app - INFO - [admin_edit_user] Admin edited user: aa | User: 5 | IP: 127.0.0.1
+2025-04-15 02:39:01,764 - app - INFO - [admin_edit_user] Admin edited user: L | User: 5 | IP: 127.0.0.1
+2025-04-15 02:39:01,766 - app - INFO - [admin_change_role] Admin changed role for L from user to manager | User: 5 | IP: 127.0.0.1
+2025-04-15 02:39:19,526 - app - INFO - [admin_create_user] Admin created new user: usersssss | User: 5 | IP: 127.0.0.1
+2025-04-15 02:39:32,938 - app - INFO - [admin_edit_user] Admin edited user: usersssss | User: 5 | IP: 127.0.0.1
+2025-04-15 02:40:03,442 - app - INFO - [admin_create_kb] Admin created knowledge base item: Привет, ребята | User: 5 | IP: 127.0.0.1
+2025-04-15 02:40:10,100 - app - INFO - [admin_delete_kb] Admin deleted knowledge base item: Привет, ребята | User: 5 | IP: 127.0.0.1
+2025-04-15 02:40:25,552 - app - INFO - [admin_upload_document] Admin uploaded document: txt | User: 5 | IP: 127.0.0.1
+2025-04-15 02:40:38,519 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250415_024038.zip | User: 5 | IP: 127.0.0.1
+2025-04-15 02:40:47,243 - app - INFO - [admin_restore_backup] Admin restored from backup: full_backup_20250415_024038.zip | User: 5 | IP: 127.0.0.1
+2025-04-15 02:41:08,671 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-15 02:41:16,388 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-15 02:41:55,648 - app - INFO - [model_create] Manager created new AI model: Dogddd | User: 6 | IP: 127.0.0.1
+2025-04-15 02:42:17,683 - app - INFO - [model_train_document] Added training document 'cc' to model 'Dogddd' | User: 6 | IP: 127.0.0.1
+2025-04-15 02:42:19,558 - app - INFO - [model_training] Completed training for model 'Dogddd' | User: 6 | IP: 127.0.0.1
+2025-04-15 02:42:36,109 - app - INFO - [model_edit] Manager edited AI model: Dogddddd | User: 6 | IP: 127.0.0.1
+2025-04-15 02:42:44,865 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-15 02:42:50,875 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-15 02:43:04,081 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-04-15 02:43:54,826 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-22 11:08:31,906 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-22 11:08:42,811 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-22 11:08:48,398 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-22 11:08:59,539 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-25 20:21:50,596 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-25 20:22:04,355 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-25 20:25:37,808 - app - INFO - [chat_delete] User deleted chat #73 | User: 4 | IP: 127.0.0.1
+2025-04-25 20:25:44,744 - app - INFO - [chat_archive] User archived chat #47 | User: 4 | IP: 127.0.0.1
+2025-04-25 20:25:55,247 - app - INFO - [chat_archive] User archived chat #47 | User: 4 | IP: 127.0.0.1
+2025-04-25 20:25:59,750 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-25 20:26:32,838 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-25 20:27:40,533 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-25 20:27:51,572 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-25 20:30:53,166 - app - INFO - [admin_upload_document] Admin uploaded document: docx | User: 5 | IP: 127.0.0.1
+2025-04-25 20:31:39,083 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250425_203139.zip | User: 5 | IP: 127.0.0.1
+2025-04-25 20:31:55,577 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250425_203139.zip | User: 5 | IP: 127.0.0.1
+2025-04-25 20:32:25,733 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-25 20:32:31,035 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-25 20:33:41,923 - app - INFO - [model_create] Manager created new AI model: Goshanввыа | User: 6 | IP: 127.0.0.1
+2025-04-25 20:34:13,665 - app - INFO - [model_train_document] Added training document 'вы' to model 'Goshanввыа' | User: 6 | IP: 127.0.0.1
+2025-04-25 20:34:20,406 - app - INFO - [model_training] Completed training for model 'Goshanввыа' | User: 6 | IP: 127.0.0.1
+2025-04-25 20:34:33,849 - app - INFO - [model_edit] Manager edited AI model: Goshanввыа | User: 6 | IP: 127.0.0.1
+2025-04-25 20:34:53,500 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-25 20:34:58,448 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-25 20:34:59,963 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-25 20:35:04,474 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-25 20:46:32,174 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-25 20:46:37,529 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-25 20:46:49,964 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-25 20:46:55,924 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-25 20:47:25,316 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-25 20:47:32,862 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-25 20:47:34,804 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-25 20:48:15,049 - app - INFO - [user_login] User logged in: Legiongerss | User: 8 | IP: 127.0.0.1
+2025-04-25 20:48:17,741 - app - INFO - [chat_delete] User deleted chat #14 | User: 8 | IP: 127.0.0.1
+2025-04-25 20:48:20,092 - app - INFO - [chat_delete] User deleted chat #13 | User: 8 | IP: 127.0.0.1
+2025-04-30 14:47:27,547 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-30 14:47:36,203 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-30 14:49:02,943 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-30 14:49:43,544 - app - INFO - [chat_archive] User archived chat #79 | User: 4 | IP: 127.0.0.1
+2025-04-30 14:49:49,704 - app - INFO - [chat_archive] User archived chat #79 | User: 4 | IP: 127.0.0.1
+2025-04-30 14:49:53,986 - app - INFO - [chat_delete] User deleted chat #79 | User: 4 | IP: 127.0.0.1
+2025-04-30 14:49:56,377 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-30 14:50:07,290 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-04-30 14:51:02,270 - app - INFO - [admin_edit_user] Admin edited user: admin | User: 5 | IP: 127.0.0.1
+2025-04-30 14:51:02,272 - app - INFO - [admin_change_role] Admin changed role for admin from admin to manager | User: 5 | IP: 127.0.0.1
+2025-04-30 14:52:11,411 - app - INFO - [admin_upload_document] Admin uploaded document: txt | User: 5 | IP: 127.0.0.1
+2025-04-30 14:52:39,131 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250430_145239.zip | User: 5 | IP: 127.0.0.1
+2025-04-30 14:52:41,092 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250430_145239.zip | User: 5 | IP: 127.0.0.1
+2025-04-30 14:53:19,234 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-04-30 14:53:25,468 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-04-30 14:54:39,376 - app - INFO - [model_create] Manager created new AI model: chat bot | User: 6 | IP: 127.0.0.1
+2025-04-30 14:55:07,400 - app - INFO - [model_train_document] Added training document 'gg' to model 'chat bot' | User: 6 | IP: 127.0.0.1
+2025-04-30 14:55:09,543 - app - INFO - [model_training] Completed training for model 'chat bot' | User: 6 | IP: 127.0.0.1
+2025-04-30 14:55:23,523 - app - INFO - [model_edit] Manager edited AI model: chat bot | User: 6 | IP: 127.0.0.1
+2025-04-30 14:55:31,869 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-04-30 14:55:37,789 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-04-30 14:55:39,818 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-04-30 14:55:44,108 - app - INFO - [chat_create] User created new chat: Новый чат | User: 4 | IP: 127.0.0.1
+2025-05-14 05:00:39,104 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 07:37:29,707 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-05-14 07:51:47,136 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 07:51:52,005 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-05-14 07:53:26,435 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-05-14 08:02:24,103 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 08:02:42,431 - app - INFO - [admin_edit_user] Admin edited user: Legiongers | User: 5 | IP: 127.0.0.1
+2025-05-14 08:02:49,973 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 08:02:55,454 - app - INFO - [user_login] User logged in: Legiongers | User: 7 | IP: 127.0.0.1
+2025-05-14 08:07:07,179 - app - INFO - [user_logout] User logged out: Legiongers | User: 7 | IP: 127.0.0.1
+2025-05-14 08:07:13,244 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 10:56:57,209 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-05-14 12:49:36,688 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-05-14 13:40:58,576 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 13:41:03,851 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-05-14 13:48:44,999 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-05-14 13:48:49,654 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 13:55:19,945 - app - INFO - [admin_upload_document] Admin uploaded document: 1.txt | User: 5 | IP: 127.0.0.1
+2025-05-14 14:38:49,255 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 14:38:55,852 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-05-14 14:44:43,207 - app - INFO - [model_edit] Manager edited AI model: Dog | User: 6 | IP: 127.0.0.1
+2025-05-14 15:32:58,868 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-05-14 17:09:34,965 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-05-14 17:10:45,684 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-05-14 17:11:00,142 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-05-14 17:11:11,586 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 17:11:45,896 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-05-14 17:12:18,081 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-05-15 00:34:04,513 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-05-15 00:34:17,992 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-05-15 00:34:24,495 - app - INFO - [user_login] User logged in: Legiongers | User: 7 | IP: 127.0.0.1
+2025-05-15 00:34:27,212 - app - INFO - [chat_delete] User deleted chat #11 | User: 7 | IP: 127.0.0.1
+2025-05-15 00:35:46,985 - app - INFO - [chat_create] User created new chat: Новый чат | User: 7 | IP: 127.0.0.1
+2025-05-15 00:41:08,957 - app - INFO - [chat_create] User created new chat: Новый чат | User: 7 | IP: 127.0.0.1
+2025-05-15 00:42:19,631 - app - INFO - [chat_create] User created new chat: Новый чат | User: 7 | IP: 127.0.0.1
+2025-05-15 00:43:33,553 - app - INFO - [chat_delete] User deleted chat #86 | User: 7 | IP: 127.0.0.1
+2025-05-15 00:43:53,264 - app - INFO - [user_logout] User logged out: Legiongers | User: 7 | IP: 127.0.0.1
+2025-05-15 00:43:58,944 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-05-15 00:45:42,973 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250515_004542.zip | User: 5 | IP: 127.0.0.1
+2025-05-15 01:01:48,090 - app - INFO - [admin_create_user] Admin created new user: adminss | User: 5 | IP: 127.0.0.1
+2025-05-15 01:17:04,584 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250515_004542.zip | User: 5 | IP: 127.0.0.1
+2025-05-15 01:18:43,328 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-05-15 01:18:49,825 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-05-15 01:24:54,227 - app - INFO - [model_edit] Manager edited AI model: Goshanввыа | User: 6 | IP: 127.0.0.1
+2025-05-15 01:25:12,528 - app - INFO - [model_edit] Manager edited AI model: Dog | User: 6 | IP: 127.0.0.1
+2025-05-15 01:25:21,727 - app - INFO - [model_edit] Manager edited AI model: Dogddddd | User: 6 | IP: 127.0.0.1
+2025-05-15 01:25:28,547 - app - INFO - [model_edit] Manager edited AI model: chat bot | User: 6 | IP: 127.0.0.1
+2025-05-15 01:25:36,110 - app - INFO - [model_edit] Manager edited AI model: Владислав | User: 6 | IP: 127.0.0.1
+2025-05-15 01:25:44,054 - app - INFO - [model_edit] Manager edited AI model: bb | User: 6 | IP: 127.0.0.1
+2025-05-15 01:25:49,391 - app - INFO - [model_edit] Manager edited AI model: Владиславвв | User: 6 | IP: 127.0.0.1
+2025-05-15 01:25:55,791 - app - INFO - [model_edit] Manager edited AI model: Model | User: 6 | IP: 127.0.0.1
+2025-05-15 01:26:11,202 - app - INFO - [model_edit] Manager edited AI model: aaaa | User: 6 | IP: 127.0.0.1
+2025-05-15 01:26:20,204 - app - INFO - [model_edit] Manager edited AI model: ааaaa | User: 6 | IP: 127.0.0.1
+2025-05-15 01:26:27,640 - app - INFO - [model_edit] Manager edited AI model: Goshannn | User: 6 | IP: 127.0.0.1
+2025-05-15 01:30:25,755 - app - INFO - [model_create] Manager created new AI model: Виктор | User: 6 | IP: 127.0.0.1
+2025-05-15 01:32:26,289 - app - INFO - [model_edit] Manager edited AI model: Виктор | User: 6 | IP: 127.0.0.1
+2025-05-15 01:37:22,623 - app - INFO - [model_train_document] Added training document 'Документ с программой' to model 'Виктор' | User: 6 | IP: 127.0.0.1
+2025-05-15 01:38:07,645 - app - INFO - [model_training] Completed training for model 'Виктор' | User: 6 | IP: 127.0.0.1
+2025-05-15 01:38:46,952 - app - INFO - [chat_create] User created new chat: Новый чат | User: 6 | IP: 127.0.0.1
+2025-05-15 01:38:50,202 - app - INFO - [chat_create] User created new chat: Новый чат | User: 6 | IP: 127.0.0.1
+2025-05-15 01:40:00,875 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-05-15 05:17:30,954 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-05-15 05:20:18,478 - app - INFO - [user_register] New user registered: Legiongersssa | User: None | IP: 127.0.0.1
+2025-05-15 05:20:47,643 - app - INFO - [chat_create] User created new chat: Новый чат | User: 22 | IP: 127.0.0.1
+2025-05-15 05:22:26,050 - app - INFO - [user_logout] User logged out: Legiongersssa | User: 22 | IP: 127.0.0.1
+2025-05-15 05:24:33,973 - app - INFO - [user_register] New user registered: Legiongerssssaaa | User: None | IP: 127.0.0.1
+2025-05-15 05:24:54,695 - app - INFO - [chat_create] User created new chat: Новый чат | User: 23 | IP: 127.0.0.1
+2025-05-15 05:25:49,618 - app - INFO - [chat_archive] User archived chat #90 | User: 23 | IP: 127.0.0.1
+2025-05-15 05:25:55,950 - app - INFO - [chat_archive] User archived chat #90 | User: 23 | IP: 127.0.0.1
+2025-05-15 05:26:02,944 - app - INFO - [chat_delete] User deleted chat #90 | User: 23 | IP: 127.0.0.1
+2025-05-15 05:26:04,942 - app - INFO - [chat_create] User created new chat: Новый чат | User: 23 | IP: 127.0.0.1
+2025-05-15 05:26:17,393 - app - INFO - [chat_create] User created new chat: Новый чат | User: 23 | IP: 127.0.0.1
+2025-05-15 05:26:24,757 - app - INFO - [user_logout] User logged out: Legiongerssssaaa | User: 23 | IP: 127.0.0.1
+2025-05-15 05:26:31,893 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-05-15 05:27:28,206 - app - INFO - [admin_edit_user] Admin edited user: admina | User: 5 | IP: 127.0.0.1
+2025-05-15 05:27:28,207 - app - INFO - [admin_change_role] Admin changed role for admina from manager to admin | User: 5 | IP: 127.0.0.1
+2025-05-15 05:27:36,514 - app - INFO - [admin_delete_user] Admin deleted user: admina | User: 5 | IP: 127.0.0.1
+2025-05-15 05:27:57,051 - app - INFO - [admin_create_user] Admin created new user: Legiongerdssad | User: 5 | IP: 127.0.0.1
+2025-05-15 05:28:34,783 - app - INFO - [admin_create_kb] Admin created knowledge base item: Ребята, помогите с кодом | User: 5 | IP: 127.0.0.1
+2025-05-15 05:28:45,503 - app - INFO - [admin_edit_kb] Admin edited knowledge base item: ребят, как у вас дела | User: 5 | IP: 127.0.0.1
+2025-05-15 05:28:48,823 - app - INFO - [admin_delete_kb] Admin deleted knowledge base item: Ребят, у меня проблема | User: 5 | IP: 127.0.0.1
+2025-05-15 05:29:40,878 - app - INFO - [admin_upload_document] Admin uploaded document: 1.txt | User: 5 | IP: 127.0.0.1
+2025-05-15 05:29:59,608 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250515_052959.zip | User: 5 | IP: 127.0.0.1
+2025-05-15 05:30:05,385 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250515_052959.zip | User: 5 | IP: 127.0.0.1
+2025-05-15 05:30:11,915 - app - INFO - [admin_delete_backup] Admin deleted backup #15 | User: 5 | IP: 127.0.0.1
+2025-05-15 05:30:43,505 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-05-15 05:30:51,610 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-05-15 05:31:59,745 - app - INFO - [model_create] Manager created new AI model: Мария | User: 6 | IP: 127.0.0.1
+2025-05-15 05:32:31,089 - app - INFO - [model_edit] Manager edited AI model: Мари | User: 6 | IP: 127.0.0.1
+2025-05-15 05:33:02,836 - app - INFO - [model_train_document] Added training document 'Документ' to model 'Мари' | User: 6 | IP: 127.0.0.1
+2025-05-15 05:33:13,404 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-05-15 05:35:03,101 - app - INFO - [user_register] New user registered: Legiongerrrsrs | User: None | IP: 127.0.0.1
+2025-05-15 05:35:14,241 - app - INFO - [chat_create] User created new chat: Новый чат | User: 25 | IP: 127.0.0.1
+2025-05-15 05:35:57,226 - app - INFO - [chat_create] User created new chat: Новый чат | User: 25 | IP: 127.0.0.1
+2025-05-15 05:36:34,228 - app - INFO - [chat_delete] User deleted chat #94 | User: 25 | IP: 127.0.0.1
+2025-05-15 05:36:36,549 - app - INFO - [chat_create] User created new chat: Новый чат | User: 25 | IP: 127.0.0.1
+2025-05-15 05:38:58,637 - app - INFO - [chat_create] User created new chat: Новый чат | User: 25 | IP: 127.0.0.1
+2025-05-15 05:43:19,629 - app - INFO - [chat_delete] User deleted chat #95 | User: 25 | IP: 127.0.0.1
+2025-05-15 05:43:22,112 - app - INFO - [chat_delete] User deleted chat #96 | User: 25 | IP: 127.0.0.1
+2025-05-15 05:43:24,110 - app - INFO - [chat_delete] User deleted chat #93 | User: 25 | IP: 127.0.0.1
+2025-05-15 05:43:25,995 - app - INFO - [chat_create] User created new chat: Новый чат | User: 25 | IP: 127.0.0.1
+2025-05-15 05:46:59,916 - app - INFO - [user_logout] User logged out: Legiongerrrsrs | User: 25 | IP: 127.0.0.1
+2025-05-15 05:48:22,668 - app - INFO - [user_register] New user registered: Legiongersssss1 | User: None | IP: 127.0.0.1
+2025-05-15 05:48:34,279 - app - INFO - [chat_create] User created new chat: Новый чат | User: 26 | IP: 127.0.0.1
+2025-05-15 05:49:08,565 - app - INFO - [chat_archive] User archived chat #98 | User: 26 | IP: 127.0.0.1
+2025-05-15 05:49:13,543 - app - INFO - [chat_archive] User archived chat #98 | User: 26 | IP: 127.0.0.1
+2025-05-15 05:49:15,588 - app - INFO - [chat_delete] User deleted chat #98 | User: 26 | IP: 127.0.0.1
+2025-05-15 05:49:17,000 - app - INFO - [chat_create] User created new chat: Новый чат | User: 26 | IP: 127.0.0.1
+2025-05-15 05:49:24,259 - app - INFO - [chat_create] User created new chat: Новый чат | User: 26 | IP: 127.0.0.1
+2025-05-15 05:49:31,761 - app - INFO - [user_logout] User logged out: Legiongersssss1 | User: 26 | IP: 127.0.0.1
+2025-05-15 05:49:39,183 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-05-15 05:50:29,770 - app - INFO - [admin_edit_user] Admin edited user: adminssss | User: 5 | IP: 127.0.0.1
+2025-05-15 05:50:29,773 - app - INFO - [admin_change_role] Admin changed role for adminssss from user to manager | User: 5 | IP: 127.0.0.1
+2025-05-15 05:50:37,451 - app - INFO - [admin_delete_user] Admin deleted user: adminssss | User: 5 | IP: 127.0.0.1
+2025-05-15 05:50:55,493 - app - INFO - [admin_create_user] Admin created new user: Legiongersssssadas | User: 5 | IP: 127.0.0.1
+2025-05-15 05:51:22,995 - app - INFO - [admin_edit_kb] Admin edited knowledge base item: Ребята, помогите с кодомj | User: 5 | IP: 127.0.0.1
+2025-05-15 05:51:34,574 - app - INFO - [admin_create_kb] Admin created knowledge base item: Помогите | User: 5 | IP: 127.0.0.1
+2025-05-15 05:52:09,382 - app - INFO - [admin_upload_document] Admin uploaded document: 1_app.py.txt | User: 5 | IP: 127.0.0.1
+2025-05-15 05:52:27,924 - app - INFO - [admin_create_backup] Admin created full backup: full_backup_20250515_055227.zip | User: 5 | IP: 127.0.0.1
+2025-05-15 05:52:31,753 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250515_055227.zip | User: 5 | IP: 127.0.0.1
+2025-05-15 05:52:38,764 - app - INFO - [admin_delete_backup] Admin deleted backup #16 | User: 5 | IP: 127.0.0.1
+2025-05-15 05:53:17,266 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-05-15 05:53:25,419 - app - INFO - [user_login] User logged in: b | User: 6 | IP: 127.0.0.1
+2025-05-15 05:54:17,801 - app - INFO - [model_create] Manager created new AI model: Александр | User: 6 | IP: 127.0.0.1
+2025-05-15 05:54:30,271 - app - INFO - [model_edit] Manager edited AI model: Саша | User: 6 | IP: 127.0.0.1
+2025-05-15 05:54:51,033 - app - INFO - [model_train_document] Added training document 'Документ' to model 'Саша' | User: 6 | IP: 127.0.0.1
+2025-05-15 05:54:56,731 - app - INFO - [model_training] Completed training for model 'Саша' | User: 6 | IP: 127.0.0.1
+2025-05-15 05:55:17,316 - app - INFO - [user_logout] User logged out: b | User: 6 | IP: 127.0.0.1
+2025-05-15 05:55:25,080 - app - INFO - [user_login] User logged in: Legiongersssss1 | User: 26 | IP: 127.0.0.1
+2025-05-15 05:55:32,278 - app - INFO - [chat_create] User created new chat: Новый чат | User: 26 | IP: 127.0.0.1
+2025-06-17 00:42:55,606 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-06-17 00:43:14,062 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-06-17 00:43:31,610 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-06-17 00:43:41,820 - app - ERROR - Unhandled exception: admin/create_page.html
+2025-06-17 00:43:48,618 - app - ERROR - Unhandled exception: admin/create_page.html
+2025-06-17 00:44:17,666 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-06-17 00:59:44,504 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-06-17 00:59:48,869 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-06-17 01:00:01,329 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-06-17 14:13:41,439 - app - INFO - [chat_create] User created new chat: Новый чат | User: 5 | IP: 127.0.0.1
+2025-06-17 14:16:54,889 - app - INFO - [admin_download_backup] Admin downloaded backup: full_backup_20250515_004542.zip | User: 5 | IP: 127.0.0.1
+2025-06-17 14:52:46,747 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-06-17 14:52:52,701 - app - ERROR - Unhandled exception: 'Chat' is undefined
+2025-06-18 00:39:05,758 - app - INFO - [user_logout] User logged out: aa | User: 5 | IP: 127.0.0.1
+2025-06-18 00:39:10,719 - app - INFO - [user_login] User logged in: Legionger | User: 4 | IP: 127.0.0.1
+2025-06-18 00:50:14,940 - app - INFO - [user_logout] User logged out: Legionger | User: 4 | IP: 127.0.0.1
+2025-06-18 00:50:20,709 - app - INFO - [user_login] User logged in: aa | User: 5 | IP: 127.0.0.1
+2025-06-18 01:07:35,631 - app - ERROR - Unhandled exception: admin/create_page.html
+2025-06-18 01:07:37,559 - app - ERROR - Unhandled exception: admin/edit_page.html
+2025-06-18 01:07:39,033 - app - ERROR - Unhandled exception: site/page.html

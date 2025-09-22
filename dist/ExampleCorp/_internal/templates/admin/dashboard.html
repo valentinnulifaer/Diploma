@@ -1,0 +1,441 @@
+{% extends "base.html" %}
+{% block title %}Панель администратора{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .admin-card {
+    transition: transform 0.3s;
+  }
+
+  .admin-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .stats-card-icon {
+    font-size: 2rem;
+    opacity: 0.7;
+  }
+
+  .admin-action-card {
+    border-left: 4px solid var(--bs-primary);
+  }
+
+  .log-entry {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--bs-border-color);
+    transition: background-color 0.2s;
+  }
+
+  .log-entry:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+  }
+
+  .log-time {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+  }
+
+  .log-action {
+    font-weight: 500;
+  }
+
+  .user-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--bs-border-color);
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s;
+  }
+
+  .user-item:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bs-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    margin-right: 15px;
+  }
+
+  .user-role {
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  .role-admin {
+    background-color: rgba(var(--bs-danger-rgb), 0.1);
+    color: var(--bs-danger);
+  }
+
+  .role-manager {
+    background-color: rgba(var(--bs-warning-rgb), 0.1);
+    color: var(--bs-warning);
+  }
+
+  .role-user {
+    background-color: rgba(var(--bs-success-rgb), 0.1);
+    color: var(--bs-success);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('admin_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_users') }}">
+              <i class="bi bi-people me-2"></i>
+              Пользователи
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_pages') }}">
+              <i class="bi bi-file-earmark-text me-2"></i>
+              Страницы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_knowledge') }}">
+              <i class="bi bi-book me-2"></i>
+              База знаний
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_documents') }}">
+              <i class="bi bi-file-earmark me-2"></i>
+              Документы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_backup') }}">
+              <i class="bi bi-cloud-arrow-up me-2"></i>
+              Резервное копирование
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_logs') }}">
+              <i class="bi bi-list-check me-2"></i>
+              Системные журналы
+            </a>
+          </li>
+        </ul>
+
+        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-body-secondary text-uppercase">
+          <span>Быстрые действия</span>
+        </h6>
+        <ul class="nav flex-column mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_create_user') }}">
+              <i class="bi bi-person-plus me-2"></i>
+              Новый пользователь
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_create_page') }}">
+              <i class="bi bi-file-earmark-plus me-2"></i>
+              Новая страница
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_create_backup') }}"
+               onclick="event.preventDefault(); document.getElementById('backup-form').submit();">
+              <i class="bi bi-download me-2"></i>
+              Создать резервную копию
+            </a>
+            <form id="backup-form" action="{{ url_for('admin_create_backup') }}" method="post" style="display: none;">
+              <input type="hidden" name="backup_type" value="full">
+            </form>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Панель администратора</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <div class="btn-group me-2">
+            <a href="{{ url_for('admin_create_user') }}" class="btn btn-sm btn-outline-secondary">
+              <i class="bi bi-person-plus"></i> Новый пользователь
+            </a>
+            <a href="{{ url_for('admin_create_page') }}" class="btn btn-sm btn-outline-secondary">
+              <i class="bi bi-file-plus"></i> Новая страница
+            </a>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-primary"
+                  onclick="document.getElementById('backup-form').submit();">
+            <i class="bi bi-download"></i> Резервная копия
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Overview -->
+      <div class="row mb-4">
+        <div class="col-md-4 col-xl-2 mb-3">
+          <div class="card admin-card h-100 bg-primary-subtle">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <h6 class="card-title text-muted">Пользователи</h6>
+                  <h3 class="fw-bold mb-0">{{ stats.users }}</h3>
+                </div>
+                <div class="stats-card-icon">
+                  <i class="bi bi-people"></i>
+                </div>
+              </div>
+              <a href="{{ url_for('admin_users') }}" class="text-decoration-none d-block mt-3 small text-end">
+                Управление <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-xl-2 mb-3">
+          <div class="card admin-card h-100 bg-success-subtle">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <h6 class="card-title text-muted">Чаты</h6>
+                  <h3 class="fw-bold mb-0">{{ stats.chats }}</h3>
+                </div>
+                <div class="stats-card-icon">
+                  <i class="bi bi-chat-dots"></i>
+                </div>
+              </div>
+              <p class="text-end mt-3 mb-0">
+                <small class="text-muted">{{ stats.messages }} сообщений</small>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-xl-2 mb-3">
+          <div class="card admin-card h-100 bg-info-subtle">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <h6 class="card-title text-muted">База знаний</h6>
+                  <h3 class="fw-bold mb-0">{{ stats.knowledge_items }}</h3>
+                </div>
+                <div class="stats-card-icon">
+                  <i class="bi bi-book"></i>
+                </div>
+              </div>
+              <a href="{{ url_for('admin_knowledge') }}" class="text-decoration-none d-block mt-3 small text-end">
+                Управление <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-xl-2 mb-3">
+          <div class="card admin-card h-100 bg-warning-subtle">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <h6 class="card-title text-muted">Документы</h6>
+                  <h3 class="fw-bold mb-0">{{ stats.documents }}</h3>
+                </div>
+                <div class="stats-card-icon">
+                  <i class="bi bi-file-earmark"></i>
+                </div>
+              </div>
+              <a href="{{ url_for('admin_documents') }}" class="text-decoration-none d-block mt-3 small text-end">
+                Управление <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-xl-2 mb-3">
+          <div class="card admin-card h-100 bg-danger-subtle">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <h6 class="card-title text-muted">Страницы</h6>
+                  <h3 class="fw-bold mb-0">{{ CompanyPage.query.count() }}</h3>
+                </div>
+                <div class="stats-card-icon">
+                  <i class="bi bi-window"></i>
+                </div>
+              </div>
+              <a href="{{ url_for('admin_pages') }}" class="text-decoration-none d-block mt-3 small text-end">
+                Управление <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-xl-2 mb-3">
+          <div class="card admin-card h-100 bg-secondary-subtle">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <h6 class="card-title text-muted">ИИ-модели</h6>
+                  <h3 class="fw-bold mb-0">{{ stats.ai_models }}</h3>
+                </div>
+                <div class="stats-card-icon">
+                  <i class="bi bi-cpu"></i>
+                </div>
+              </div>
+              <p class="text-end mt-3 mb-0">
+                <small class="text-muted">{{ AIModel.query.filter_by(is_active=True).count() }} активных</small>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <!-- Recent Users -->
+        <div class="col-md-6 mb-4">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="card-title mb-0">Недавние пользователи</h5>
+              <a href="{{ url_for('admin_users') }}" class="btn btn-sm btn-outline-primary">Все пользователи</a>
+            </div>
+            <div class="card-body p-0">
+              {% for user in recent_users %}
+                <div class="user-item">
+                  <div class="user-avatar">
+                    {{ user.username[0]|upper }}
+                  </div>
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <h6 class="mb-0">{{ user.username }}</h6>
+                        <small class="text-muted">{{ user.email }}</small>
+                      </div>
+                      <span class="user-role role-{{ user.role }}">
+                        {% if user.role == 'admin' %}Админ
+                        {% elif user.role == 'manager' %}Менеджер
+                        {% else %}Пользователь{% endif %}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              {% else %}
+                <div class="p-4 text-center">
+                  <p class="text-muted mb-0">Пользователей не найдено</p>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="card-footer bg-body border-0">
+              <a href="{{ url_for('admin_create_user') }}" class="btn btn-sm btn-primary">
+                <i class="bi bi-person-plus"></i> Добавить пользователя
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent System Logs -->
+        <div class="col-md-6 mb-4">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="card-title mb-0">Последние действия</h5>
+              <a href="{{ url_for('admin_logs') }}" class="btn btn-sm btn-outline-primary">Все журналы</a>
+            </div>
+            <div class="card-body p-0">
+              {% for log in recent_logs %}
+                <div class="log-entry">
+                  <div class="d-flex justify-content-between">
+                    <span class="log-action">{{ log.action }}</span>
+                    <span class="log-time">{{ log.timestamp.strftime('%d.%m.%Y %H:%M') }}</span>
+                  </div>
+                  <div class="text-muted small">
+                    {{ log.description|truncate(60) }}
+                  </div>
+                  <div class="text-end mt-1">
+                    <small class="text-muted">
+                      {{ log.user.username if log.user else 'Система' }}
+                    </small>
+                  </div>
+                </div>
+              {% else %}
+                <div class="p-4 text-center">
+                  <p class="text-muted mb-0">Журналов не найдено</p>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <h2 class="h4 mb-3">Быстрые действия</h2>
+      <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+          <div class="card admin-action-card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Резервное копирование</h5>
+              <p class="card-text">Создать полную резервную копию системы, включая все данные.</p>
+              <form action="{{ url_for('admin_create_backup') }}" method="post">
+                <input type="hidden" name="backup_type" value="full">
+                <button type="submit" class="btn btn-primary">Создать полную копию</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card admin-action-card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Управление контентом</h5>
+              <p class="card-text">Добавление или редактирование страниц, статей базы знаний и документов.</p>
+              <div class="btn-group">
+                <a href="{{ url_for('admin_pages') }}" class="btn btn-outline-primary">Страницы</a>
+                <a href="{{ url_for('admin_knowledge') }}" class="btn btn-outline-primary">База знаний</a>
+                <a href="{{ url_for('admin_documents') }}" class="btn btn-outline-primary">Документы</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card admin-action-card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Управление пользователями</h5>
+              <p class="card-text">Добавление, редактирование и удаление пользователей, управление ролями доступа.</p>
+              <div class="d-grid gap-2">
+                <a href="{{ url_for('admin_users') }}" class="btn btn-outline-primary">Управление пользователями</a>
+                <a href="{{ url_for('admin_create_user') }}" class="btn btn-primary">Добавить пользователя</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

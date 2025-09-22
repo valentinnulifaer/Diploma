@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+{% block title %}Управление резервными копиями{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .backup-card {
+    transition: transform 0.3s;
+  }
+
+  .backup-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  .backup-type {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .backup-type-full {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    color: var(--bs-primary);
+  }
+
+  .backup-type-chats {
+    background-color: rgba(var(--bs-success-rgb), 0.1);
+    color: var(--bs-success);
+  }
+
+  .backup-type-knowledge {
+    background-color: rgba(var(--bs-info-rgb), 0.1);
+    color: var(--bs-info);
+  }
+
+  .backup-type-documents {
+    background-color: rgba(var(--bs-warning-rgb), 0.1);
+    color: var(--bs-warning);
+  }
+
+  .backup-size {
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color);
+  }
+
+  .backup-info {
+    font-size: 0.875rem;
+  }
+
+  .backup-actions {
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+
+  .backup-card:hover .backup-actions {
+    opacity: 1;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_users') }}">
+              <i class="bi bi-people me-2"></i>
+              Пользователи
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_pages') }}">
+              <i class="bi bi-file-earmark-text me-2"></i>
+              Страницы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_knowledge') }}">
+              <i class="bi bi-book me-2"></i>
+              База знаний
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_documents') }}">
+              <i class="bi bi-file-earmark me-2"></i>
+              Документы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('admin_backup') }}">
+              <i class="bi bi-cloud-arrow-up me-2"></i>
+              Резервное копирование
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_logs') }}">
+              <i class="bi bi-list-check me-2"></i>
+              Системные журналы
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Основное содержимое -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Резервное копирование и восстановление</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createBackupModal">
+            <i class="bi bi-plus-lg"></i> Создать новую копию
+          </button>
+        </div>
+      </div>
+
+      <!-- Информация о резервном копировании -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="alert alert-info" role="alert">
+            <h4 class="alert-heading"><i class="bi bi-info-circle"></i> О резервных копиях</h4>
+            <p>Создавайте резервные копии вашей базы данных для предотвращения потери данных. Вы можете выбрать следующие типы резервных копий:</p>
+            <ul>
+              <li><strong>Полная копия:</strong> Все системные данные, включая пользователей, чаты, сообщения, базу знаний и документы.</li>
+              <li><strong>Копия чатов:</strong> Только данные чатов, включая сообщения.</li>
+              <li><strong>Копия базы знаний:</strong> Только элементы базы знаний.</li>
+              <li><strong>Копия документов:</strong> Только документы и их содержимое.</li>
+            </ul>
+            <hr>
+            <p class="mb-0">Резервные копии можно скачать для хранения или восстановить при необходимости.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Список резервных копий -->
+      <div class="row">
+        <div class="col-12">
+          <h3 class="h4 mb-3">Доступные резервные копии</h3>
+
+          {% if backups %}
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+              {% for backup in backups %}
+                <div class="col">
+                  <div class="card backup-card h-100">
+                    <div class="card-body">
+                      <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="backup-type backup-type-{{ backup.backup_type }}">
+                          {% if backup.backup_type == 'full' %}
+                            Полная
+                          {% elif backup.backup_type == 'chats' %}
+                            Чаты
+                          {% elif backup.backup_type == 'knowledge' %}
+                            База знаний
+                          {% elif backup.backup_type == 'documents' %}
+                            Документы
+                          {% else %}
+                            {{ backup.backup_type }}
+                          {% endif %}
+                        </span>
+                        <span class="backup-size">
+                          {{ (backup.filesize / 1024 / 1024)|round(2) }} МБ
+                        </span>
+                      </div>
+
+                      <h5 class="card-title">{{ backup.filename }}</h5>
+
+                      <p class="backup-info mb-1">
+                        <i class="bi bi-calendar me-2"></i>
+                        {{ backup.created_at.strftime('%d.%m.%Y %H:%M') }}
+                      </p>
+
+                      <p class="backup-info mb-3">
+                        <i class="bi bi-person me-2"></i>
+                        Создано: {{ backup.creator.username if backup.creator else 'Система' }}
+                      </p>
+
+                      <div class="backup-actions d-flex gap-2">
+                        <a href="{{ url_for('admin_download_backup', backup_id=backup.id) }}"
+                           class="btn btn-sm btn-outline-primary flex-grow-1">
+                          <i class="bi bi-download"></i> Скачать
+                        </a>
+
+                        <button type="button" class="btn btn-sm btn-outline-success flex-grow-1"
+                                data-bs-toggle="modal" data-bs-target="#restoreBackupModal{{ backup.id }}">
+                          <i class="bi bi-arrow-clockwise"></i> Восстановить
+                        </button>
+
+                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                data-bs-toggle="modal" data-bs-target="#deleteBackupModal{{ backup.id }}">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Модальное окно восстановления для этой копии -->
+                  <div class="modal fade" id="restoreBackupModal{{ backup.id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title">Восстановление из резервной копии</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                          <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i> Внимание
+                          </div>
+                          <p>Вы уверены, что хотите восстановить данные из этой резервной копии? Это заменит текущие данные на данные из копии.</p>
+                          <p><strong>Тип копии:</strong>
+                            {% if backup.backup_type == 'full' %}
+                              Полная
+                            {% elif backup.backup_type == 'chats' %}
+                              Чаты
+                            {% elif backup.backup_type == 'knowledge' %}
+                              База знаний
+                            {% elif backup.backup_type == 'documents' %}
+                              Документы
+                            {% else %}
+                              {{ backup.backup_type }}
+                            {% endif %}
+                          </p>
+                          <p><strong>Создана:</strong> {{ backup.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+                          <p><strong>Размер:</strong> {{ (backup.filesize / 1024 / 1024)|round(2) }} МБ</p>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                          <form action="{{ url_for('admin_restore_backup', backup_id=backup.id) }}" method="post">
+                            <button type="submit" class="btn btn-warning">Да, восстановить</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Модальное окно удаления для этой копии -->
+                  <div class="modal fade" id="deleteBackupModal{{ backup.id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title">Удаление резервной копии</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                          <p>Вы уверены, что хотите удалить эту резервную копию? Это действие нельзя отменить.</p>
+                          <p><strong>Файл:</strong> {{ backup.filename }}</p>
+                          <p><strong>Создана:</strong> {{ backup.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                          <form action="{{ url_for('admin_delete_backup', backup_id=backup.id) }}" method="post">
+                            <button type="submit" class="btn btn-danger">Удалить</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="alert alert-secondary" role="alert">
+              <p class="mb-0 text-center">Резервных копий нет. Создайте вашу первую резервную копию.</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Модальное окно создания резервной копии -->
+<div class="modal fade" id="createBackupModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form action="{{ url_for('admin_create_backup') }}" method="post">
+        <div class="modal-header">
+          <h5 class="modal-title">Создать новую резервную копию</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Тип резервной копии</label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="backup_type" id="type_full" value="full" checked>
+              <label class="form-check-label" for="type_full">
+                <strong>Полная копия</strong>
+                <div class="form-text">Полная резервная копия всех системных данных</div>
+              </label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="radio" name="backup_type" id="type_chats" value="chats">
+              <label class="form-check-label" for="type_chats">
+                <strong>Копия чатов</strong>
+                <div class="form-text">Только сообщения чатов и история</div>
+              </label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="radio" name="backup_type" id="type_knowledge" value="knowledge">
+              <label class="form-check-label" for="type_knowledge">
+                <strong>Копия базы знаний</strong>
+                <div class="form-text">Только элементы базы знаний</div>
+              </label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="radio" name="backup_type" id="type_documents" value="documents">
+              <label class="form-check-label" for="type_documents">
+                <strong>Копия документов</strong>
+                <div class="form-text">Только загруженные документы и их содержимое</div>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Создать копию</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

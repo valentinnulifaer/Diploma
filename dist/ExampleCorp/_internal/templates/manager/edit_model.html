@@ -1,0 +1,307 @@
+```html
+{% extends "base.html" %}
+{% block title %}Редактировать модель ИИ: {{ model.name }}{% endblock %}
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .parameter-card {
+    background-color: rgba(var(--bs-light-rgb), 0.5);
+    border-radius: var(--bs-border-radius);
+    margin-bottom: 1.5rem;
+  }
+  .parameter-value {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 500;
+  }
+  .behavior-chip {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    border-radius: 100px;
+    background-color: rgba(var(--bs-light-rgb), 0.7);
+    border: 1px solid var(--bs-border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .behavior-chip:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    border-color: var(--bs-primary);
+  }
+  .behavior-chip.selected {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    border-color: var(--bs-primary);
+    color: var(--bs-primary);
+  }
+  .behavior-chip input {
+    display: none;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('model_list') }}">
+              <i class="bi bi-cpu me-2"></i>
+              Модели ИИ
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_analytics') }}">
+              <i class="bi bi-graph-up me-2"></i>
+              Аналитика
+            </a>
+          </li>
+        </ul>
+        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-body-secondary text-uppercase">
+          <span>Действия с моделью</span>
+        </h6>
+        <ul class="nav flex-column mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('model_detail', model_id=model.id) }}">
+              <i class="bi bi-arrow-left me-2"></i>
+              Назад к модели
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-danger" href="#" data-bs-toggle="modal" data-bs-target="#deleteModelModal">
+              <i class="bi bi-trash me-2"></i>
+              Удалить модель
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- Основное содержимое -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Редактировать модель ИИ</h1>
+      </div>
+      <form action="{{ url_for('edit_model', model_id=model.id) }}" method="post">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Основная информация</h5>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label for="name" class="form-label">Название модели</label>
+                  <input type="text" class="form-control" id="name" name="name" value="{{ model.name }}" required>
+                </div>
+                <div class="mb-3">
+                  <label for="description" class="form-label">Описание</label>
+                  <textarea class="form-control" id="description" name="description" rows="4">{{ model.description }}</textarea>
+                  <div class="form-text">Опишите назначение и возможности этой модели ИИ.</div>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" name="is_active" id="is_active" 
+                         {{ 'checked' if model.is_active else '' }}>
+                  <label class="form-check-label" for="is_active">
+                    Активна
+                  </label>
+                  <div class="form-text">Неактивные модели не будут доступны для чатов.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Параметры модели</h5>
+              </div>
+              <div class="card-body">
+                <!-- Температура -->
+                <div class="parameter-card p-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="temperatureRange" class="form-label mb-0">Температура</label>
+                    <span class="parameter-value" id="temperatureValue">{{ parameters.temperature }}</span>
+                  </div>
+                  <input type="range" class="form-range" id="temperatureRange" name="temperature" 
+                         min="0" max="1" step="0.1" value="{{ parameters.temperature }}">
+                  <p class="small text-muted mt-2 mb-0">
+                    Контролирует случайность. Меньшие значения делают ответы более детерминированными,
+                    большие — более творческими и разнообразными.
+                  </p>
+                </div>
+                <!-- Top P -->
+                <div class="parameter-card p-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="topPRange" class="form-label mb-0">Top P</label>
+                    <span class="parameter-value" id="topPValue">{{ parameters.top_p }}</span>
+                  </div>
+                  <input type="range" class="form-range" id="topPRange" name="top_p" 
+                         min="0" max="1" step="0.05" value="{{ parameters.top_p }}">
+                  <p class="small text-muted mt-2 mb-0">
+                    Порог выборки по ядру. Контролирует разнообразие ответов, учитывая только токены
+                    с высокой суммарной вероятностью.
+                  </p>
+                </div>
+                <!-- Максимальное количество токенов -->
+                <div class="parameter-card p-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label for="maxTokensRange" class="form-label mb-0">Макс. токенов</label>
+                    <span class="parameter-value" id="maxTokensValue">{{ parameters.max_tokens }}</span>
+                  </div>
+                  <input type="range" class="form-range" id="maxTokensRange" name="max_tokens" 
+                         min="64" max="2048" step="64" value="{{ parameters.max_tokens }}">
+                  <p class="small text-muted mt-2 mb-0">
+                    Максимальная длина генерируемых ответов. Большие значения позволяют получать
+                    более длинные ответы, но могут увеличить время отклика.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="card mb-4">
+              <div class="card-header">
+                <h5 class="card-title mb-0">Поведение ответов</h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <h6 class="mb-3">Стиль ответов</h6>
+                    <div class="d-flex flex-wrap">
+                      <label class="behavior-chip {{ 'selected' if parameters.style == 'formal' or not parameters.style }}">
+                        <input type="radio" name="style" value="formal" {{ 'checked' if parameters.style == 'formal' or not parameters.style }}>
+                        <span>Формальный</span>
+                      </label>
+                      <label class="behavior-chip {{ 'selected' if parameters.style == 'casual' }}">
+                        <input type="radio" name="style" value="casual" {{ 'checked' if parameters.style == 'casual' }}>
+                        <span>Непринуждённый</span>
+                      </label>
+                      <label class="behavior-chip {{ 'selected' if parameters.style == 'technical' }}">
+                        <input type="radio" name="style" value="technical" {{ 'checked' if parameters.style == 'technical' }}>
+                        <span>Технический</span>
+                      </label>
+                      <label class="behavior-chip {{ 'selected' if parameters.style == 'friendly' }}">
+                        <input type="radio" name="style" value="friendly" {{ 'checked' if parameters.style == 'friendly' }}>
+                        <span>Дружелюбный</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <h6 class="mb-3">Длина ответов</h6>
+                    <div class="d-flex flex-wrap">
+                      <label class="behavior-chip {{ 'selected' if parameters.length == 'concise' }}">
+                        <input type="radio" name="length" value="concise" {{ 'checked' if parameters.length == 'concise' }}>
+                        <span>Кратко</span>
+                      </label>
+                      <label class="behavior-chip {{ 'selected' if parameters.length == 'balanced' or not parameters.length }}">
+                        <input type="radio" name="length" value="balanced" {{ 'checked' if parameters.length == 'balanced' or not parameters.length }}>
+                        <span>Сбалансированно</span>
+                      </label>
+                      <label class="behavior-chip {{ 'selected' if parameters.length == 'detailed' }}">
+                        <input type="radio" name="length" value="detailed" {{ 'checked' if parameters.length == 'detailed' }}>
+                        <span>Подробно</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between mb-5">
+          <a href="{{ url_for('model_detail', model_id=model.id) }}" class="btn btn-outline-secondary">
+            <i class="bi bi-x-lg"></i> Отмена
+          </a>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg"></i> Сохранить изменения
+          </button>
+        </div>
+      </form>
+      <!-- Модальное окно удаления модели -->
+      <div class="modal fade" id="deleteModelModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Удалить модель ИИ</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+              <div class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle-fill"></i> Предупреждение
+              </div>
+              <p>Вы действительно хотите удалить эту модель ИИ?</p>
+              <p><strong>{{ model.name }}</strong></p>
+              <p>Это действие нельзя отменить. Все обучающие документы и статистика будут безвозвратно удалены.</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+              <form action="{{ url_for('delete_model', model_id=model.id) }}" method="post">
+                <button type="submit" class="btn btn-danger">Удалить модель</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Настройка ползунков параметров
+    const temperatureRange = document.getElementById('temperatureRange');
+    const temperatureValue = document.getElementById('temperatureValue');
+    temperatureRange.addEventListener('input', function() {
+      temperatureValue.textContent = this.value;
+    });
+    const topPRange = document.getElementById('topPRange');
+    const topPValue = document.getElementById('topPValue');
+    topPRange.addEventListener('input', function() {
+      topPValue.textContent = this.value;
+    });
+    const maxTokensRange = document.getElementById('maxTokensRange');
+    const maxTokensValue = document.getElementById('maxTokensValue');
+    maxTokensRange.addEventListener('input', function() {
+      maxTokensValue.textContent = this.value;
+    });
+    // Настройка кнопок поведения
+    const behaviorChips = document.querySelectorAll('.behavior-chip');
+    behaviorChips.forEach(chip => {
+      chip.addEventListener('click', function() {
+        const inputName = this.querySelector('input').name;
+        document.querySelectorAll(`.behavior-chip input[name="${inputName}"]`).forEach(input => {
+          input.checked = false;
+          input.parentElement.classList.remove('selected');
+        });
+        this.querySelector('input').checked = true;
+        this.classList.add('selected');
+      });
+    });
+  });
+</script>
+{% endblock %}

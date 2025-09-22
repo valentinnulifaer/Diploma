@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Наши услуги{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+      <h1 class="mb-4">Наши услуги</h1>
+
+      <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="bi bi-gear display-4 text-primary mb-3"></i>
+              <h3 class="h5">Внедрение</h3>
+              <p>Профессиональные услуги по внедрению для плавного запуска ваших систем.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="bi bi-book display-4 text-primary mb-3"></i>
+              <h3 class="h5">Обучение</h3>
+              <p>Комплексные программы обучения, которые помогут вашей команде освоить наши решения.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="bi bi-headset display-4 text-primary mb-3"></i>
+              <h3 class="h5">Поддержка</h3>
+              <p>Круглосуточная техническая поддержка, готовая помочь вам с любыми вопросами по нашим продуктам.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="mb-4">Наш процесс обслуживания</h2>
+
+      <div class="row mb-5">
+        <div class="col-md-3 mb-4 mb-md-0">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <div class="bg-primary-subtle rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                <span class="h3 mb-0">1</span>
+              </div>
+              <h4 class="h5">Консультация</h4>
+              <p class="small">Первичная встреча для понимания ваших бизнес-потребностей и требований.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 mb-4 mb-md-0">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <div class="bg-primary-subtle rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                <span class="h3 mb-0">2</span>
+              </div>
+              <h4 class="h5">Планирование</h4>
+              <p class="small">Разработка детального плана и графика внедрения.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 mb-4 mb-md-0">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <div class="bg-primary-subtle rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                <span class="h3 mb-0">3</span>
+              </div>
+              <h4 class="h5">Реализация</h4>
+              <p class="small">Внедрение решения согласно утвержденному плану.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <div class="bg-primary-subtle rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                <span class="h3 mb-0">4</span>
+              </div>
+              <h4 class="h5">Поддержка</h4>
+              <p class="small">Непрерывная поддержка и обслуживание для обеспечения оптимальной производительности.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h2 class="h4">Готовы начать?</h2>
+              <p class="mb-md-0">Свяжитесь с нашей командой сегодня, чтобы обсудить, как наши услуги могут принести пользу вашему бизнесу.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+              <a href="{{ url_for('contact') }}" class="btn btn-primary">Связаться с нами</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "user/base.html" %}
+{% block title %}Создать элемент базы знаний | Админка | ExampleCorp{% endblock %}
+
+{% block sidebar %}
+<div class="col-md-3">
+  <div class="list-group">
+    <a href="{{ url_for('admin_dashboard') }}" class="list-group-item list-group-item-action">Панель управления</a>
+    <a href="{{ url_for('admin_users') }}" class="list-group-item list-group-item-action">Пользователи</a>
+    <a href="{{ url_for('admin_pages') }}" class="list-group-item list-group-item-action">Страницы</a>
+    <a href="{{ url_for('admin_documents') }}" class="list-group-item list-group-item-action">Документы</a>
+    <a href="{{ url_for('admin_knowledge') }}" class="list-group-item list-group-item-action active">База знаний</a>
+    <a href="{{ url_for('admin_backup') }}" class="list-group-item list-group-item-action">Резервные копии</a>
+    <a href="{{ url_for('admin_logs') }}" class="list-group-item list-group-item-action">Логи</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="col-md-9">
+  <h1>Создать элемент базы знаний</h1>
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Заголовок</label>
+      <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Содержание</label>
+      <textarea name="content" class="form-control" rows="5" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Категория</label>
+      <input type="text" name="category" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Источник</label>
+      <input type="text" name="source" class="form-control">
+    </div>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" name="is_active" id="activeCheck" checked>
+      <label class="form-check-label" for="activeCheck">Активный</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Создать</button>
+  </form>
+</div>
+{% endblock %}

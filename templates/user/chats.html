@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% block title %}Мои чаты{% endblock %}
+
+{% block extra_css %}
+<style>
+  .chat-card {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+  }
+
+  .chat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .chat-card.active {
+    border-left-color: var(--bs-primary);
+  }
+
+  .chat-card.archived {
+    opacity: 0.7;
+  }
+
+  .chat-card.archived:hover {
+    opacity: 1;
+  }
+
+  .chat-timestamp {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+  }
+
+  .chat-actions {
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.2s ease;
+  }
+
+  .chat-card:hover .chat-actions {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .chat-messages-preview {
+    font-size: 0.9rem;
+    color: var(--bs-secondary-color);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .chat-model-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+  }
+
+  .empty-state {
+    padding: 3rem;
+    text-align: center;
+  }
+
+  .empty-state-icon {
+    font-size: 4rem;
+    color: var(--bs-secondary-color);
+    opacity: 0.5;
+    margin-bottom: 1rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2">Мои чаты</h1>
+    <div class="d-flex">
+      <div class="form-check form-switch me-3 d-flex align-items-center">
+        <input class="form-check-input me-2" type="checkbox" id="show-archived" {% if include_archived %}checked{% endif %}>
+        <label class="form-check-label" for="show-archived">Показать архивные</label>
+      </div>
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newChatModal">
+        <i class="bi bi-plus-lg"></i> Новый чат
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    {% if chats %}
+      {% for chat in chats %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card chat-card h-100 {% if chat.is_archived %}archived{% endif %}">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title">{{ chat.title }}</h5>
+                <span class="chat-timestamp">{{ chat.updated_at.strftime('%d.%m.%Y %H:%M') }}</span>
+              </div>
+
+              <div class="d-flex align-items-center mb-2">
+                {% if chat.ai_model %}
+                  <span class="badge bg-primary chat-model-badge me-2">{{ chat.ai_model.name }}</span>
+                {% endif %}
+
+                {% if chat.is_archived %}
+                  <span class="badge bg-secondary chat-model-badge">Архивирован</span>
+                {% endif %}
+              </div>
+
+              <p class="chat-messages-preview mb-3">
+                {% set last_message = chat.messages.order_by(Message.created_at.desc()).first() %}
+                {% if last_message %}
+                  {% if last_message.sender == 'user' %}Вы: {% endif %}
+                  {{ last_message.content|striptags|truncate(60) }}
+                {% else %}
+                  <em>Нет сообщений</em>
+                {% endif %}
+              </p>
+
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">{{ chat.messages.count() }} сообщений</small>
+
+                <div class="chat-actions">
+                  <a href="{{ url_for('view_chat', chat_id=chat.id) }}" class="btn btn-sm btn-primary">
+                    <i class="bi bi-chat-dots"></i> Продолжить
+                  </a>
+
+                  <div class="dropdown d-inline-block">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                      <i class="bi bi-three-dots"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li>
+                        <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#renameChatModal{{ chat.id }}">
+                          <i class="bi bi-pencil me-2"></i> Переименовать
+                        </button>
+                      </li>
+                      <li>
+                        <form action="{{ url_for('archive_user_chat', chat_id=chat.id) }}" method="post" class="d-inline">
+                          {% if chat.is_archived %}
+                            <input type="hidden" name="action" value="unarchive">
+                            <button type="submit" class="dropdown-item">
+                              <i class="bi bi-box-arrow-up me-2"></i> Разархивировать
+                            </button>
+                          {% else %}
+                            <button type="submit" class="dropdown-item">
+                              <i class="bi bi-archive me-2"></i> Архивировать
+                            </button>
+                          {% endif %}
+                        </form>
+                      </li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li>
+                        <form action="{{ url_for('delete_user_chat', chat_id=chat.id) }}" method="post" class="d-inline"
+                             onsubmit="return confirm('Вы уверены, что хотите удалить этот чат?');">
+                          <button type="submit" class="dropdown-item text-danger">
+                            <i class="bi bi-trash me-2"></i> Удалить
+                          </button>
+                        </form>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Модальное окно переименования -->
+          <div class="modal fade" id="renameChatModal{{ chat.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <form action="{{ url_for('rename_chat', chat_id=chat.id) }}" method="post">
+                  <div class="modal-header">
+                    <h5 class="modal-title">Переименовать чат</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                    <div class="mb-3">
+                      <label for="title" class="form-label">Название чата</label>
+                      <input type="text" class="form-control" id="title" name="title" value="{{ chat.title }}" required>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body empty-state">
+            <div class="empty-state-icon">
+              <i class="bi bi-chat-square-text"></i>
+            </div>
+            <h4>Нет чатов</h4>
+            <p class="text-muted mb-4">Начните новый разговор с ИИ-ассистентом, чтобы получить помощь и информацию</p>
+            <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#newChatModal">
+              <i class="bi bi-plus-lg"></i> Начать новый чат
+            </button>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Пагинация -->
+  {% if pagination and pagination.pages > 1 %}
+    <nav aria-label="Навигация по чатам">
+      <ul class="pagination justify-content-center">
+        <li class="page-item {{ 'disabled' if pagination.page == 1 else '' }}">
+          <a class="page-link" href="{{ url_for('chats', page=pagination.prev_num, archived=1 if include_archived else 0) if pagination.has_prev else '#' }}">Назад</a>
+        </li>
+
+        {% for page_num in pagination.iter_pages(left_edge=2, right_edge=2, left_current=1, right_current=2) %}
+          {% if page_num %}
+            <li class="page-item {{ 'active' if page_num == pagination.page else '' }}">
+              <a class="page-link" href="{{ url_for('chats', page=page_num, archived=1 if include_archived else 0) }}">{{ page_num }}</a>
+            </li>
+          {% else %}
+            <li class="page-item disabled">
+              <span class="page-link">…</span>
+            </li>
+          {% endif %}
+        {% endfor %}
+
+        <li class="page-item {{ 'disabled' if pagination.page == pagination.pages else '' }}">
+          <a class="page-link" href="{{ url_for('chats', page=pagination.next_num, archived=1 if include_archived else 0) if pagination.has_next else '#' }}">Вперед</a>
+        </li>
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+
+<!-- Модальное окно нового чата -->
+<div class="modal fade" id="newChatModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form action="{{ url_for('create_new_chat') }}" method="post">
+        <div class="modal-header">
+          <h5 class="modal-title">Создать новый чат</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="new-chat-title" class="form-label">Название чата</label>
+            <input type="text" class="form-control" id="new-chat-title" name="title" value="Новый чат" required>
+          </div>
+
+          {% if ai_models %}
+            <div class="mb-3">
+              <label for="ai_model_id" class="form-label">ИИ-модель</label>
+              <select class="form-select" id="ai_model_id" name="ai_model_id">
+                <option value="">Стандартный ИИ-ассистент</option>
+                {% for model in ai_models %}
+                  <option value="{{ model.id }}">{{ model.name }}</option>
+                {% endfor %}
+              </select>
+              <div class="form-text">Выберите ИИ-модель для этого чата или используйте стандартного ассистента.</div>
+            </div>
+          {% endif %}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Создать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Обработка переключателя архивных чатов
+    const archivedCheckbox = document.getElementById('show-archived');
+    archivedCheckbox.addEventListener('change', function() {
+      const currentUrl = new URL(window.location.href);
+      
+      if (this.checked) {
+        currentUrl.searchParams.set('archived', '1');
+      } else {
+        currentUrl.searchParams.delete('archived');
+      }
+      
+      window.location.href = currentUrl.toString();
+    });
+  });
+</script>
+{% endblock %}

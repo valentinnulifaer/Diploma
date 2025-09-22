@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Создать элемент базы знаний{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_users') }}">
+              <i class="bi bi-people me-2"></i>
+              Пользователи
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_pages') }}">
+              <i class="bi bi-file-earmark-text me-2"></i>
+              Страницы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('admin_knowledge') }}">
+              <i class="bi bi-book me-2"></i>
+              База знаний
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_documents') }}">
+              <i class="bi bi-file-earmark me-2"></i>
+              Документы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_backup') }}">
+              <i class="bi bi-cloud-arrow-up me-2"></i>
+              Резервные копии
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_logs') }}">
+              <i class="bi bi-list-check me-2"></i>
+              Системные логи
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Основное содержимое -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Создание элемента базы знаний</h1>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8 col-lg-6">
+          <div class="card">
+            <div class="card-body">
+              <form method="POST">
+                <div class="mb-3">
+                  <label for="title" class="form-label">Заголовок</label>
+                  <input type="text" class="form-control" id="title" name="title" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="content" class="form-label">Содержание</label>
+                  <textarea class="form-control" id="content" name="content" rows="8" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label for="category" class="form-label">Категория</label>
+                  <input type="text" class="form-control" id="category" name="category"
+                         placeholder="например: Продукт, Поддержка, Общие">
+                  <div class="form-text">Необязательная категория для структурирования</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="source" class="form-label">Источник</label>
+                  <input type="text" class="form-control" id="source" name="source"
+                         placeholder="например: Веб-сайт, Документация, Руководство">
+                  <div class="form-text">Необязательная информация об источнике</div>
+                </div>
+
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" name="is_active" id="is_active" checked>
+                  <label class="form-check-label" for="is_active">
+                    Активный
+                  </label>
+                  <div class="form-text">Неактивные элементы не будут использоваться ИИ для поддержки</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Создать элемент</button>
+                <a href="{{ url_for('admin_knowledge') }}" class="btn btn-outline-secondary ms-2">Отмена</a>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+{% block title %}Системные журналы{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .log-entry {
+    padding: 12px;
+    border-bottom: 1px solid var(--bs-border-color);
+    transition: background-color 0.2s;
+  }
+
+  .log-entry:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+  }
+
+  .log-time {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+  }
+
+  .log-action {
+    font-weight: 500;
+  }
+
+  .log-action-admin {
+    color: var(--bs-danger);
+  }
+
+  .log-action-user {
+    color: var(--bs-success);
+  }
+
+  .log-action-system {
+    color: var(--bs-primary);
+  }
+
+  .log-ip {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+  }
+
+  .log-filter {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    display: inline-block;
+    background-color: rgba(var(--bs-light-rgb), 0.5);
+    transition: all 0.2s;
+  }
+
+  .log-filter:hover, .log-filter.active {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    color: var(--bs-primary);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_users') }}">
+              <i class="bi bi-people me-2"></i>
+              Пользователи
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_pages') }}">
+              <i class="bi bi-file-earmark-text me-2"></i>
+              Страницы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_knowledge') }}">
+              <i class="bi bi-book me-2"></i>
+              База знаний
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_documents') }}">
+              <i class="bi bi-file-earmark me-2"></i>
+              Документы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_backup') }}">
+              <i class="bi bi-cloud-arrow-up me-2"></i>
+              Резервное копирование
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('admin_logs') }}">
+              <i class="bi bi-list-check me-2"></i>
+              Системные журналы
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Основное содержимое -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Системные журналы</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="refreshLogs">
+            <i class="bi bi-arrow-clockwise"></i> Обновить
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-danger ms-2" data-bs-toggle="modal" data-bs-target="#clearLogsModal">
+            <i class="bi bi-trash"></i> Очистить журналы
+          </button>
+        </div>
+      </div>
+
+      <!-- Фильтры -->
+      <div class="mb-4">
+        <div class="d-flex flex-wrap align-items-center">
+          <span class="me-2">Фильтр по действию:</span>
+          <div class="log-filter active" data-action="all">Все</div>
+          <div class="log-filter" data-action="user_login">Вход пользователя</div>
+          <div class="log-filter" data-action="user_logout">Выход пользователя</div>
+          <div class="log-filter" data-action="user_register">Регистрация</div>
+          <div class="log-filter" data-action="admin">Действия администратора</div>
+          <div class="log-filter" data-action="system">Системные</div>
+        </div>
+      </div>
+
+      <!-- Таблица журналов -->
+      <div class="card">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>Время</th>
+                  <th>Действие</th>
+                  <th>Описание</th>
+                  <th>Пользователь</th>
+                  <th>IP</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for log in logs %}
+                  <tr class="log-entry" data-action="{{ log.action }}">
+                    <td class="log-time">{{ log.timestamp.strftime('%d.%m.%Y %H:%M:%S') }}</td>
+                    <td class="log-action {% if log.action.startswith('admin') %}log-action-admin{% elif log.action.startswith('user') %}log-action-user{% else %}log-action-system{% endif %}">
+                      {{ log.action }}
+                    </td>
+                    <td>{{ log.description }}</td>
+                    <td>
+                      {% if log.user %}
+                        <a href="{{ url_for('admin_edit_user', user_id=log.user.id) }}">{{ log.user.username }}</a>
+                      {% else %}
+                        Система
+                      {% endif %}
+                    </td>
+                    <td class="log-ip">{{ log.ip_address }}</td>
+                  </tr>
+                {% else %}
+                  <tr>
+                    <td colspan="5" class="text-center py-3">Журналов не найдено</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Пагинация -->
+      {% if pagination and pagination.pages > 1 %}
+        <nav aria-label="Навигация по журналам" class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item {{ 'disabled' if pagination.page == 1 else '' }}">
+              <a class="page-link" href="{{ url_for('admin_logs', page=pagination.prev_num) if pagination.has_prev else '#' }}">
+                <span aria-hidden="true">&laquo;</span>
+              </a>
+            </li>
+
+            {% for page_num in pagination.iter_pages(left_edge=2, right_edge=2, left_current=1, right_current=2) %}
+              {% if page_num %}
+                <li class="page-item {{ 'active' if page_num == pagination.page else '' }}">
+                  <a class="page-link" href="{{ url_for('admin_logs', page=page_num) }}">{{ page_num }}</a>
+                </li>
+              {% else %}
+                <li class="page-item disabled">
+                  <span class="page-link">…</span>
+                </li>
+              {% endif %}
+            {% endfor %}
+
+            <li class="page-item {{ 'disabled' if pagination.page == pagination.pages else '' }}">
+              <a class="page-link" href="{{ url_for('admin_logs', page=pagination.next_num) if pagination.has_next else '#' }}">
+                <span aria-hidden="true">&raquo;</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      {% endif %}
+    </main>
+  </div>
+</div>
+
+<!-- Модальное окно очистки журналов -->
+<div class="modal fade" id="clearLogsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Очистка системных журналов</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-danger">
+          <i class="bi bi-exclamation-triangle-fill"></i> Внимание
+        </div>
+        <p>Вы уверены, что хотите очистить все системные журналы? Это действие нельзя отменить.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+        <form action="#" method="post">
+          <button type="submit" class="btn btn-danger">Очистить все журналы</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Фильтры журналов
+    const logFilters = document.querySelectorAll('.log-filter');
+    const logEntries = document.querySelectorAll('.log-entry');
+
+    logFilters.forEach(filter => {
+      filter.addEventListener('click', function() {
+        // Обновление активного фильтра
+        logFilters.forEach(f => f.classList.remove('active'));
+        this.classList.add('active');
+
+        const action = this.getAttribute('data-action');
+
+        // Фильтрация записей журнала
+        logEntries.forEach(entry => {
+          if (action === 'all') {
+            entry.style.display = '';
+          } else if (action === 'admin' && entry.getAttribute('data-action').startsWith('admin')) {
+            entry.style.display = '';
+          } else if (action === 'system' && !entry.getAttribute('data-action').startsWith('user') && !entry.getAttribute('data-action').startsWith('admin')) {
+            entry.style.display = '';
+          } else if (entry.getAttribute('data-action') === action) {
+            entry.style.display = '';
+          } else {
+            entry.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Кнопка обновления
+    const refreshBtn = document.getElementById('refreshLogs');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function() {
+        location.reload();
+      });
+    }
+  });
+</script>
+{% endblock %}

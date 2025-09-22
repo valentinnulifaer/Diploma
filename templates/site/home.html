@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}{{ company_name }} - {{ company_tagline }}{% endblock %}
+
+{% block content %}
+<!-- Главный раздел -->
+<section class="hero-section">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Инновации. Интеграция. <span class="text-gradient">Ускорение.</span></h1>
+        <p class="lead mb-4">{{ company_tagline }}</p>
+        <p class="mb-5">Мы помогаем компаниям трансформировать их деятельность с помощью передовых технологических решений, разработанных для современного бизнеса.</p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+          <a href="{{ url_for('services') }}" class="btn btn-primary btn-lg px-4 me-md-2">Наши услуги</a>
+          <a href="{{ url_for('contact') }}" class="btn btn-outline-secondary btn-lg px-4">Свяжитесь с нами</a>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <img src="https://img.freepik.com/free-photo/creative-people-working-office_23-2147656715.jpg?semt=ais_hybrid&w=740" class="img-fluid rounded-start" alt="Офис компании">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Раздел "Почему мы" -->
+<section class="py-5 bg-body-tertiary">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-6 text-center">
+        <h2 class="fw-bold">Почему выбирают нас?</h2>
+        <p class="lead">Узнайте, как мы делаем различие</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-box h-100">
+          <div class="text-primary mb-3">
+            <i class="bi bi-shield-check fs-1"></i>
+          </div>
+          <h3 class="h4">Надежные решения</h3>
+          <p>Наши корпоративные решения разработаны с учетом безопасности и надежности в качестве основных принципов.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box h-100">
+          <div class="text-primary mb-3">
+            <i class="bi bi-lightning-charge fs-1"></i>
+          </div>
+          <h3 class="h4">Быстрое внедрение</h3>
+          <p>Быстро запускайте проекты благодаря нашему оптимизированному процессу внедрения.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box h-100">
+          <div class="text-primary mb-3">
+            <i class="bi bi-headset fs-1"></i>
+          </div>
+          <h3 class="h4">Поддержка 24/7</h3>
+          <p>Наша преданная команда поддержки всегда доступна, чтобы помочь вам, когда это необходимо.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Раздел ИИ-ассистента -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 order-lg-2">
+        <div class="p-lg-5">
+          <img src="https://cdn.3dnews.ru/assets/external/illustrations/2019/01/25/981715/AI-Services-1.png" alt="ИИ Ассистент" class="img-fluid">
+        </div>
+      </div>
+      <div class="col-lg-6 order-lg-1">
+        <div class="p-lg-5">
+          <h2 class="fw-bold mb-4">Познакомьтесь с нашим ИИ-ассистентом</h2>
+          <p class="lead">Получайте мгновенные ответы на свои вопросы и быстро находите нужную информацию.</p>
+          <p>Наш интеллектуальный ИИ-ассистент разработан, чтобы помочь вам ориентироваться на нашем сайте, отвечать на вопросы о наших продуктах и услугах, а также связывать вас с нужными ресурсами.</p>
+          <p>Попробуйте его сейчас и ощутите будущее клиентской поддержки!</p>
+          <div class="mt-4">
+            {% if g.user %}
+              <a href="{{ url_for('chats') }}" class="btn btn-primary">Начать чат</a>
+            {% else %}
+              <a href="{{ url_for('login') }}" class="btn btn-primary">Войти для общения</a>
+              <a href="{{ url_for('register') }}" class="btn btn-outline-primary ms-2">Регистрация</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Избранный контент -->
+<section class="py-5 bg-body-tertiary">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-6 text-center">
+        <h2 class="fw-bold">Полезные ресурсы</h2>
+        <p class="lead">Узнайте о наших последних достижениях и обновлениях</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      {% for page in featured_pages %}
+        <div class="col-md-4">
+          <div class="card custom-card h-100">
+            <div class="card-body">
+              <h3 class="card-title h5">{{ page.title }}</h3>
+              <p class="card-text">{{ page.content|striptags|truncate(120) }}</p>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+              <a href="{{ url_for('page', slug=page.slug) }}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Призыв к действию -->
+<section class="py-5 bg-gradient-primary text-white">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h2 class="fw-bold mb-4">Готовы трансформировать свой бизнес?</h2>
+        <p class="lead mb-4">Присоединяйтесь к нашему растущему списку довольных клиентов и ощутите преимущества ExampleCorp.</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+          <a href="{{ url_for('contact') }}" class="btn btn-light btn-lg px-4">Свяжитесь с нами</a>
+          <a href="{{ url_for('services') }}" class="btn btn-outline-light btn-lg px-4">Изучить услуги</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

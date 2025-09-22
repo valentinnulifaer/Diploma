@@ -1,0 +1,603 @@
+{% extends "base.html" %}
+{% block title %}Управление пользователями{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .user-card {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .user-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .user-card.user-active {
+    border-top: 3px solid var(--bs-success);
+  }
+
+  .user-card.user-inactive {
+    border-top: 3px solid var(--bs-danger);
+    opacity: 0.8;
+  }
+
+  .user-card.user-inactive:hover {
+    opacity: 1;
+  }
+
+  .user-role {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .user-role-admin {
+    background-color: rgba(var(--bs-danger-rgb), 0.1);
+    color: var(--bs-danger);
+  }
+
+  .user-role-manager {
+    background-color: rgba(var(--bs-warning-rgb), 0.1);
+    color: var(--bs-warning);
+  }
+
+  .user-role-user {
+    background-color: rgba(var(--bs-success-rgb), 0.1);
+    color: var(--bs-success);
+  }
+
+  .user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  .avatar-admin {
+    background: linear-gradient(135deg, #ff8a78, #ff5252);
+  }
+
+  .avatar-manager {
+    background: linear-gradient(135deg, #ffca80, #ffb340);
+  }
+
+  .avatar-user {
+    background: linear-gradient(135deg, #78c3ff, #5298ff);
+  }
+
+  .user-actions {
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.2s ease;
+  }
+
+  .user-card:hover .user-actions {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .user-info {
+    margin-left: 15px;
+  }
+
+  .user-info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+  }
+
+  .user-info-icon {
+    width: 20px;
+    margin-right: 8px;
+    color: var(--bs-secondary);
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .filter-chip {
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+    color: var(--bs-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .filter-chip:hover,
+  .filter-chip.active {
+    background-color: var(--bs-primary);
+    color: white;
+  }
+
+  .btn-rounded {
+    border-radius: 50px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .search-box {
+    position: relative;
+  }
+
+  .search-box input {
+    border-radius: 50px;
+    padding-left: 2.5rem;
+    padding-right: 1rem;
+    border: 1px solid rgba(var(--bs-primary-rgb), 0.2);
+  }
+
+  .search-box .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--bs-primary);
+  }
+
+  .search-box button {
+    border-radius: 0 50px 50px 0;
+    margin-left: -1px;
+  }
+
+  .stats-counter {
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .stats-counter .counter {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--bs-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .stats-counter .label {
+    font-size: 0.9rem;
+    color: var(--bs-secondary);
+  }
+
+  .pagination-custom .page-item .page-link {
+    border-radius: 50px;
+    margin: 0 3px;
+    border: none;
+    color: var(--bs-primary);
+  }
+
+  .pagination-custom .page-item.active .page-link {
+    background-color: var(--bs-primary);
+    color: white;
+  }
+
+  @media (max-width: 767.98px) {
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      font-size: 1.2rem;
+    }
+
+    .user-card {
+      margin-bottom: 1rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('admin_users') }}">
+              <i class="bi bi-people me-2"></i>
+              Пользователи
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_pages') }}">
+              <i class="bi bi-file-earmark-text me-2"></i>
+              Страницы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_knowledge') }}">
+              <i class="bi bi-book me-2"></i>
+              База знаний
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_documents') }}">
+              <i class="bi bi-file-earmark me-2"></i>
+              Документы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_backup') }}">
+              <i class="bi bi-cloud-arrow-up me-2"></i>
+              Резервные копии
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_logs') }}">
+              <i class="bi bi-list-check me-2"></i>
+              Системные журналы
+            </a>
+          </li>
+        </ul>
+
+        <!-- Quick Actions -->
+        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-body-secondary text-uppercase">
+          <span>Быстрые действия</span>
+        </h6>
+        <ul class="nav flex-column mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_create_user') }}">
+              <i class="bi bi-person-plus me-2"></i>
+              Добавить пользователя
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_create_backup') }}"
+               onclick="event.preventDefault(); document.getElementById('quick-backup-form').submit();">
+              <i class="bi bi-download me-2"></i>
+              Создать резервную копию
+            </a>
+            <form id="quick-backup-form" action="{{ url_for('admin_create_backup') }}" method="post" style="display: none;">
+              <input type="hidden" name="backup_type" value="full">
+            </form>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Управление пользователями</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <a href="{{ url_for('admin_create_user') }}" class="btn btn-primary btn-rounded">
+            <i class="bi bi-person-plus me-1"></i> Добавить пользователя
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats Overview -->
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="stats-counter">
+            <div class="counter">{{ users|length }}</div>
+            <div class="label">Всего пользователей</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stats-counter">
+            <div class="counter">
+              {% set active_count = 0 %}
+              {% for user in users if user.is_active %}
+                {% set active_count = active_count + 1 %}
+              {% endfor %}
+              {{ active_count }}
+            </div>
+            <div class="label">Активных</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stats-counter">
+            <div class="counter">
+              {% set admin_count = 0 %}
+              {% for user in users if user.role == 'admin' %}
+                {% set admin_count = admin_count + 1 %}
+              {% endfor %}
+              {{ admin_count }}
+            </div>
+            <div class="label">Админов</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stats-counter">
+            <div class="counter">
+              {% set manager_count = 0 %}
+              {% for user in users if user.role == 'manager' %}
+                {% set manager_count = manager_count + 1 %}
+              {% endfor %}
+              {{ manager_count }}
+            </div>
+            <div class="label">Менеджеров</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and Filters -->
+      <div class="row mb-4">
+        <div class="col-md-7">
+          <div class="filter-chips">
+            <a href="{{ url_for('admin_users') }}" class="filter-chip {% if not request.args.get('role') %}active{% endif %}">
+              <i class="bi bi-people-fill me-1"></i> Все пользователи
+            </a>
+            <a href="{{ url_for('admin_users', role='admin') }}" class="filter-chip {% if request.args.get('role') == 'admin' %}active{% endif %}">
+              <i class="bi bi-shield-fill me-1"></i> Администраторы
+            </a>
+            <a href="{{ url_for('admin_users', role='manager') }}" class="filter-chip {% if request.args.get('role') == 'manager' %}active{% endif %}">
+              <i class="bi bi-briefcase-fill me-1"></i> Менеджеры
+            </a>
+            <a href="{{ url_for('admin_users', role='user') }}" class="filter-chip {% if request.args.get('role') == 'user' %}active{% endif %}">
+              <i class="bi bi-person-fill me-1"></i> Пользователи
+            </a>
+            <a href="{{ url_for('admin_users', active='0') }}" class="filter-chip {% if request.args.get('active') == '0' %}active{% endif %}">
+              <i class="bi bi-person-dash-fill me-1"></i> Неактивные
+            </a>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <form action="{{ url_for('admin_users') }}" method="get" class="d-flex">
+            <div class="search-box w-100">
+              <i class="bi bi-search search-icon"></i>
+              <input type="text" class="form-control" name="search" placeholder="Поиск пользователей..." value="{{ request.args.get('search', '') }}">
+              <button type="submit" class="btn btn-primary position-absolute end-0 top-0 bottom-0">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Users Grid -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
+        {% for user in users %}
+          <div class="col">
+            <div class="card user-card h-100 {% if user.is_active %}user-active{% else %}user-inactive{% endif %}">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="user-avatar avatar-{{ user.role }}">
+                    {{ user.username[0]|upper }}
+                  </div>
+                  <div class="user-info">
+                    <h5 class="card-title mb-1">{{ user.username }}</h5>
+                    <div class="d-flex align-items-center">
+                      <span class="user-role user-role-{{ user.role }} me-2">
+                        {% if user.role == 'admin' %}
+                          Админ
+                        {% elif user.role == 'manager' %}
+                          Менеджер
+                        {% else %}
+                          Пользователь
+                        {% endif %}
+                      </span>
+                      {% if not user.is_active %}
+                        <span class="badge bg-danger">Неактивен</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="user-info-item">
+                  <div class="user-info-icon">
+                    <i class="bi bi-envelope-fill"></i>
+                  </div>
+                  <div>{{ user.email }}</div>
+                </div>
+
+                <div class="user-info-item">
+                  <div class="user-info-icon">
+                    <i class="bi bi-calendar-fill"></i>
+                  </div>
+                  <div>Регистрация: {{ user.created_at.strftime('%d.%m.%Y') }}</div>
+                </div>
+
+                <div class="user-info-item">
+                  <div class="user-info-icon">
+                    <i class="bi bi-clock-fill"></i>
+                  </div>
+                  <div>
+                    Последний вход:
+                    {% if user.last_login %}
+                      {{ user.last_login.strftime('%d.%m.%Y %H:%M') }}
+                    {% else %}
+                      Никогда
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="user-actions d-flex justify-content-between mt-3">
+                  <a href="{{ url_for('admin_edit_user', user_id=user.id) }}" class="btn btn-sm btn-outline-primary btn-rounded">
+                    <i class="bi bi-pencil"></i> Изменить
+                  </a>
+
+                  <button type="button" class="btn btn-sm btn-outline-secondary btn-rounded" data-bs-toggle="modal"
+                         data-bs-target="#resetPasswordModal{{ user.id }}">
+                    <i class="bi bi-key"></i> Сбросить пароль
+                  </button>
+
+                  {% if user.id != g.user.id %}
+                    <button type="button" class="btn btn-sm btn-outline-danger btn-rounded" data-bs-toggle="modal"
+                           data-bs-target="#deleteUserModal{{ user.id }}">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  {% else %}
+                    <button type="button" class="btn btn-sm btn-outline-danger btn-rounded" disabled title="Нельзя удалить собственный аккаунт">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Reset Password Modal -->
+            <div class="modal fade" id="resetPasswordModal{{ user.id }}" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <form action="{{ url_for('admin_edit_user', user_id=user.id) }}" method="post">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Сброс пароля: {{ user.username }}</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <input type="hidden" name="username" value="{{ user.username }}">
+                      <input type="hidden" name="email" value="{{ user.email }}">
+                      <input type="hidden" name="role" value="{{ user.role }}">
+                      <input type="hidden" name="is_active" value="on" {% if not user.is_active %}disabled{% endif %}>
+
+                      <div class="mb-3">
+                        <label for="new-password-{{ user.id }}" class="form-label">Новый пароль</label>
+                        <input type="password" class="form-control" id="new-password-{{ user.id }}" name="password" required>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                      <button type="submit" class="btn btn-warning">Сбросить пароль</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Delete User Modal -->
+            {% if user.id != g.user.id %}
+              <div class="modal fade" id="deleteUserModal{{ user.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Удаление пользователя</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <strong>Внимание!</strong> Это действие невозможно отменить.
+                      </div>
+                      <p>Вы уверены, что хотите удалить пользователя <strong>{{ user.username }}</strong>?</p>
+                      <p>Все связанные данные будут удалены безвозвратно.</p>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                      <form action="{{ url_for('admin_delete_user', user_id=user.id) }}" method="post">
+                        <button type="submit" class="btn btn-danger">Удалить пользователя</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="col-12">
+            <div class="alert alert-info">
+              <i class="bi bi-info-circle me-2"></i>
+              <p class="text-center mb-0">Нет пользователей по вашим критериям поиска.</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Pagination -->
+      {% if pagination and pagination.pages > 1 %}
+        <nav>
+          <ul class="pagination pagination-custom justify-content-center">
+            <li class="page-item {{ 'disabled' if pagination.page == 1 else '' }}">
+              <a class="page-link" href="{{ url_for('admin_users', page=pagination.prev_num, role=request.args.get('role', ''), search=request.args.get('search', ''), active=request.args.get('active', '')) if pagination.has_prev else '#' }}" tabindex="-1" {{ 'aria-disabled="true"' if pagination.page == 1 else '' }}>
+                <i class="bi bi-chevron-left"></i>
+              </a>
+            </li>
+
+            {% for page_num in pagination.iter_pages(left_edge=2, right_edge=2, left_current=1, right_current=2) %}
+              {% if page_num %}
+                <li class="page-item {{ 'active' if page_num == pagination.page else '' }}">
+                  <a class="page-link" href="{{ url_for('admin_users', page=page_num, role=request.args.get('role', ''), search=request.args.get('search', ''), active=request.args.get('active', '')) }}">
+                    {{ page_num }}
+                  </a>
+                </li>
+              {% else %}
+                <li class="page-item disabled">
+                  <span class="page-link">…</span>
+                </li>
+              {% endif %}
+            {% endfor %}
+
+            <li class="page-item {{ 'disabled' if pagination.page == pagination.pages else '' }}">
+              <a class="page-link" href="{{ url_for('admin_users', page=pagination.next_num, role=request.args.get('role', ''), search=request.args.get('search', ''), active=request.args.get('active', '')) if pagination.has_next else '#' }}">
+                <i class="bi bi-chevron-right"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      {% endif %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Анимация счетчиков
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      const target = parseInt(counter.innerText);
+      let count = 0;
+      const speed = Math.max(10, Math.ceil(target / 20)); // Скорость анимации
+
+      const updateCount = () => {
+        if (count < target) {
+          count += speed;
+          if (count > target) count = target;
+          counter.innerText = count;
+          requestAnimationFrame(updateCount);
+        }
+      };
+
+      updateCount();
+    });
+  });
+</script>
+{% endblock %}

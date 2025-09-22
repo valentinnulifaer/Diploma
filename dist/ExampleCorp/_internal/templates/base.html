@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Убрал определение блока title здесь и вместо этого использую переменную page_title -->
+<title>{% if page_title %}{{ page_title }}{% else %}ExampleCorp{% endif %}</title>
+
+<!-- Bootstrap 5.3 (CDN) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<!-- Подключаем наш CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+<!-- Additional page-specific CSS -->
+{% block extra_css %}{% endblock %}
+
+<style>
+body {
+padding-top: 56px;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+.dark-toggle {
+cursor: pointer;
+}
+main {
+flex: 1;
+}
+footer {
+margin-top: auto;
+}
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+<div class="container">
+<a class="navbar-brand" href="{{ url_for('index') }}">
+<i class="bi bi-buildings me-2"></i>ExampleCorp
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav me-auto">
+<li class="nav-item">
+<a class="nav-link" href="{{ url_for('index') }}">Главная</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="{{ url_for('about') }}">О нас</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="{{ url_for('services') }}">Услуги</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="{{ url_for('products') }}">Продукты</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="{{ url_for('contact') }}">Контакты</a>
+</li>
+</ul>
+
+<div class="d-flex align-items-center">
+<!-- Theme toggle -->
+<button id="theme-toggle" class="btn btn-outline-secondary btn-sm me-2">
+<i class="bi bi-sun-fill theme-icon-light"></i>
+<i class="bi bi-moon-fill theme-icon-dark d-none"></i>
+</button>
+
+<!-- User menu -->
+{% if g.user %}
+<div class="dropdown">
+<button class="btn btn-outline-primary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+<i class="bi bi-person-circle me-1"></i> {{ g.user.username }}
+</button>
+<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+<li><a class="dropdown-item" href="{{ url_for('profile') }}">Профиль</a></li>
+<li><a class="dropdown-item" href="{{ url_for('chats') }}">Мои чаты</a></li>
+
+{% if g.user.is_admin() %}
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item" href="{{ url_for('admin_dashboard') }}">Панель администратора</a></li>
+{% elif g.user.is_manager() %}
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item" href="{{ url_for('manager_dashboard') }}">Панель менеджера</a></li>
+{% endif %}
+
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item" href="{{ url_for('logout') }}">Выход</a></li>
+</ul>
+</div>
+{% else %}
+<a href="{{ url_for('login') }}" class="btn btn-outline-primary me-2">Вход</a>
+<a href="{{ url_for('register') }}" class="btn btn-primary">Регистрация</a>
+{% endif %}
+</div>
+</div>
+</div>
+</nav>
+
+<!-- Flash messages -->
+<div class="container mt-4">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show" role="alert">
+{{ message }}
+<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+</div>
+
+<!-- Main content -->
+<main class="py-4">
+{% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="bg-body-tertiary py-4 mt-5 border-top">
+<div class="container">
+<div class="row">
+<div class="col-md-4">
+<h5>ExampleCorp</h5>
+<p class="text-muted">Инновационные решения для современного бизнеса</p>
+<p>
+<a href="{{ url_for('index') }}" class="text-decoration-none">Главная</a> ·
+<a href="{{ url_for('about') }}" class="text-decoration-none">О нас</a> ·
+<a href="{{ url_for('contact') }}" class="text-decoration-none">Контакты</a>
+</p>
+</div>
+<div class="col-md-4">
+<h5>Связаться с нами</h5>
+<p class="mb-1"><i class="bi bi-envelope me-2"></i> info@examplecorp.com</p>
+<p class="mb-1"><i class="bi bi-telephone me-2"></i> +7 (123) 456-7890</p>
+<p><i class="bi bi-geo-alt me-2"></i> 123 Бизнес ул., Тех-Сити, 10101</p>
+</div>
+<div class="col-md-4">
+<h5>Подписывайтесь</h5>
+<p class="fs-3">
+<a href="#" class="text-decoration-none me-2"><i class="bi bi-facebook"></i></a>
+<a href="#" class="text-decoration-none me-2"><i class="bi bi-twitter"></i></a>
+<a href="#" class="text-decoration-none me-2"><i class="bi bi-linkedin"></i></a>
+<a href="#" class="text-decoration-none"><i class="bi bi-instagram"></i></a>
+</p>
+</div>
+</div>
+<div class="row">
+<div class="col-12 text-center mt-3">
+<p class="text-muted mb-0">&copy; {{ now.year }} ExampleCorp. Все права защищены.</p>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- Theme toggle script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+const htmlEl = document.documentElement;
+const toggleBtn = document.getElementById('theme-toggle');
+const lightIcon = document.querySelector('.theme-icon-light');
+const darkIcon = document.querySelector('.theme-icon-dark');
+
+// Check for saved theme preference or use preferred color scheme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+htmlEl.setAttribute('data-bs-theme', savedTheme);
+updateThemeIcon(savedTheme);
+} else {
+// Check for system preference
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+if (prefersDark) {
+htmlEl.setAttribute('data-bs-theme', 'dark');
+updateThemeIcon('dark');
+}
+}
+
+// Handle theme toggle click
+toggleBtn.addEventListener('click', () => {
+const currentTheme = htmlEl.getAttribute('data-bs-theme');
+const newTheme = (currentTheme === 'light') ? 'dark' : 'light';
+htmlEl.setAttribute('data-bs-theme', newTheme);
+localStorage.setItem('theme', newTheme);
+updateThemeIcon(newTheme);
+});
+
+function updateThemeIcon(theme) {
+if (theme === 'dark') {
+lightIcon.classList.add('d-none');
+darkIcon.classList.remove('d-none');
+} else {
+lightIcon.classList.remove('d-none');
+darkIcon.classList.add('d-none');
+}
+}
+});
+</script>
+
+<!-- Additional page-specific JS -->
+{% block extra_js %}{% endblock %}
+</body>
+</html>

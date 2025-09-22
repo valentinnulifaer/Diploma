@@ -1,0 +1,403 @@
+```html
+{% extends "base.html" %}
+{% block title %}Управление страницами{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+  
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  
+  .page-card {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    border: 1px solid var(--bs-border-color);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  
+  .page-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--bs-primary);
+  }
+  
+  .page-card.active {
+    border-left: 4px solid var(--bs-success);
+  }
+  
+  .page-card.inactive {
+    border-left: 4px solid var(--bs-danger);
+  }
+  
+  .page-header {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--bs-border-color);
+  }
+
+  .page-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--bs-gray-800);
+  }
+  
+  .page-slug {
+    font-size: 0.85rem;
+    color: var(--bs-gray-600);
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .page-content {
+    padding: 15px;
+    flex-grow: 1;
+    background-color: var(--bs-gray-100);
+  }
+  
+  .page-content p {
+    color: var(--bs-gray-700);
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  
+  .page-footer {
+    padding: 12px 15px;
+    border-top: 1px solid var(--bs-border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bs-white);
+  }
+  
+  .page-meta {
+    font-size: 0.8rem;
+    color: var(--bs-gray-600);
+  }
+  
+  .page-actions {
+    opacity: 0;
+    transition: all 0.2s ease;
+  }
+  
+  .page-card:hover .page-actions {
+    opacity: 1;
+  }
+  
+  .status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  .status-published {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: var(--bs-success);
+  }
+  
+  .status-draft {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--bs-danger);
+  }
+  
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: var(--bs-gray-100);
+    border-radius: 12px;
+    margin-top: 20px;
+  }
+  
+  .empty-icon {
+    font-size: 3.5rem;
+    color: var(--bs-gray-400);
+    margin-bottom: 1rem;
+  }
+  
+  .btn-floating {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+  }
+  
+  /* Стилизация действий для карточек страниц */
+  .action-btn {
+    padding: 0.4rem 0.65rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  
+  .action-btn:hover {
+    transform: translateY(-2px);
+  }
+  
+  .action-btn i {
+    font-size: 1rem;
+  }
+  
+  .view-btn {
+    color: var(--bs-info);
+    background-color: rgba(13, 202, 240, 0.1);
+  }
+  
+  .edit-btn {
+    color: var(--bs-primary);
+    background-color: rgba(13, 110, 253, 0.1);
+  }
+  
+  .delete-btn {
+    color: var(--bs-danger);
+    background-color: rgba(220, 53, 69, 0.1);
+  }
+  
+  .section-title {
+    position: relative;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  
+  .section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 50px;
+    background-color: var(--bs-primary);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_users') }}">
+              <i class="bi bi-people me-2"></i>
+              Пользователи
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('admin_pages') }}">
+              <i class="bi bi-file-earmark-text me-2"></i>
+              Страницы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_knowledge') }}">
+              <i class="bi bi-book me-2"></i>
+              База знаний
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_documents') }}">
+              <i class="bi bi-file-earmark me-2"></i>
+              Документы
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_backup') }}">
+              <i class="bi bi-cloud-arrow-up me-2"></i>
+              Резервное копирование
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_logs') }}">
+              <i class="bi bi-list-check me-2"></i>
+              Системные логи
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4">
+        <div>
+          <h1 class="h2 mb-0">Управление страницами</h1>
+          <p class="text-muted">Создавайте и редактируйте страницы вашего сайта</p>
+        </div>
+        <div class="d-flex align-items-center">
+          <div class="input-group me-2" style="width: 300px;">
+            <input type="text" class="form-control" placeholder="Поиск страниц..." id="pageSearch">
+            <button class="btn btn-outline-secondary" type="button">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+          <a href="{{ url_for('admin_create_page') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Создать страницу
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        {% for page in pages %}
+          <div class="col-md-6 col-xl-4 page-item">
+            <div class="page-card {% if page.is_published %}active{% else %}inactive{% endif %}">
+              <div class="page-header">
+                <div>
+                  <h5 class="page-title">{{ page.title }}</h5>
+                  <div class="page-slug">
+                    <i class="bi bi-link-45deg me-1"></i> /page/{{ page.slug }}
+                  </div>
+                </div>
+                <span class="status-badge {% if page.is_published %}status-published{% else %}status-draft{% endif %}">
+                  {{ 'Опубликовано' if page.is_published else 'Черновик' }}
+                </span>
+              </div>
+              
+              <div class="page-content">
+                <p>{{ page.content|striptags|truncate(120) }}</p>
+              </div>
+              
+              <div class="page-footer">
+                <div class="page-meta">
+                  <i class="bi bi-clock me-1"></i> {{ page.updated_at.strftime('%d.%m.%Y') }}
+                </div>
+                
+                <div class="page-actions">
+                  <a href="{{ url_for('page', slug=page.slug) }}" class="btn action-btn view-btn" target="_blank" title="Просмотр">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  <a href="{{ url_for('admin_edit_page', page_id=page.id) }}" class="btn action-btn edit-btn" title="Редактировать">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <button type="button" class="btn action-btn delete-btn" data-bs-toggle="modal" 
+                         data-bs-target="#deletePageModal{{ page.id }}" title="Удалить">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Модальное окно удаления -->
+            <div class="modal fade" id="deletePageModal{{ page.id }}" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">Удаление страницы</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                    <p>Вы уверены, что хотите удалить эту страницу?</p>
+                    <p><strong>{{ page.title }}</strong></p>
+                    <p>Это действие невозможно отменить.</p>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <form action="{{ url_for('admin_delete_page', page_id=page.id) }}" method="post">
+                      <button type="submit" class="btn btn-danger">Удалить</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div class="col-12">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <i class="bi bi-file-earmark-plus"></i>
+              </div>
+              <h3>Страницы не найдены</h3>
+              <p class="text-muted mb-4">Создайте свою первую страницу, чтобы начать работу.</p>
+              <a href="{{ url_for('admin_create_page') }}" class="btn btn-primary btn-lg">
+                Создать первую страницу
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Кнопка добавления (фиксированная) -->
+      <a href="{{ url_for('admin_create_page') }}" class="btn btn-primary btn-floating d-md-none">
+        <i class="bi bi-plus-lg"></i>
+      </a>
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Поиск страниц
+    const searchInput = document.getElementById('pageSearch');
+    const pageItems = document.querySelectorAll('.page-item');
+    
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase();
+      
+      pageItems.forEach(item => {
+        const title = item.querySelector('.page-title').textContent.toLowerCase();
+        const content = item.querySelector('.page-content p').textContent.toLowerCase();
+        const slug = item.querySelector('.page-slug').textContent.toLowerCase();
+        
+        if (title.includes(searchTerm) || content.includes(searchTerm) || slug.includes(searchTerm)) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+    
+    // Анимация при загрузке
+    pageItems.forEach((item, index) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(20px)';
+      item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+      
+      setTimeout(() => {
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+      }, 100 + (index * 50));
+    });
+  });
+</script>
+{% endblock %}
+```

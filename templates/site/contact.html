@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Свяжитесь с нами{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <h1 class="mb-4">Свяжитесь с нами</h1>
+
+      <div class="row mb-5">
+        <div class="col-md-4 mb-4 mb-md-0">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="bi bi-envelope display-4 text-primary mb-3"></i>
+              <h5>Электронная почта</h5>
+              <p class="mb-0">{{ company_email or 'info@examplecorp.ru' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4 mb-md-0">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="bi bi-telephone display-4 text-primary mb-3"></i>
+              <h5>Телефон</h5>
+              <p class="mb-0">{{ company_phone or '+7 (800) 123-4567' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="bi bi-geo-alt display-4 text-primary mb-3"></i>
+              <h5>Адрес</h5>
+              <p class="mb-0">{{ company_address or 'ул. Бизнес, д. 123, Москва, 123456' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h2 class="h4 mb-4">Отправьте нам сообщение</h2>
+
+          <form method="POST">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="name" class="form-label">Ваше имя</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Иван Иванов" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="email" class="form-label">Электронная почта</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="ivan@example.com" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="subject" class="form-label">Тема</label>
+              <input type="text" class="form-control" id="subject" name="subject" placeholder="Чем мы можем помочь?" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Сообщение</label>
+              <textarea class="form-control" id="message" name="message" rows="5" placeholder="Введите ваше сообщение здесь..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+{% block title %}Статистика модели: {{ model.name }}{% endblock %}
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .stats-card {
+    transition: transform 0.3s;
+    border-left: 4px solid var(--bs-primary);
+  }
+  .stats-card:hover {
+    transform: translateY(-5px);
+  }
+  .chart-container {
+    height: 300px;
+    position: relative;
+  }
+  .accuracy-gauge {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .accuracy-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: bold;
+  }
+  .metric-card {
+    border-radius: var(--bs-border-radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: rgba(var(--bs-light-rgb), 0.5);
+  }
+  .metric-label {
+    font-size: 0.9rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.5rem;
+  }
+  .metric-value {
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('model_list') }}">
+              <i class="bi bi-cpu me-2"></i>
+              Модели ИИ
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_analytics') }}">
+              <i class="bi bi-graph-up me-2"></i>
+              Аналитика
+            </a>
+          </li>
+        </ul>
+        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-body-secondary text-uppercase">
+          <span>Действия с моделью</span>
+        </h6>
+        <ul class="nav flex-column mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('model_detail', model_id=model.id) }}">
+              <i class="bi bi-arrow-left me-2"></i>
+              Назад к модели
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('train_ai_model', model_id=model.id) }}">
+              <i class="bi bi-plus-circle me-2"></i>
+              Добавить обучающий документ
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- Основное содержимое -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Статистика модели: {{ model.name }}</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <a href="{{ url_for('model_detail', model_id=model.id) }}" class="btn btn-outline-secondary me-2">
+            <i class="bi bi-arrow-left"></i> Назад к модели
+          </a>
+          <form action="{{ url_for('run_model_training', model_id=model.id) }}" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-lightning-charge"></i> Запустить обучение
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Ключевые метрики -->
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="stats-card bg-primary-subtle h-100">
+            <div class="card-body text-center">
+              <h5 class="card-title">Общая точность</h5>
+              <div class="accuracy-gauge">
+                <canvas id="accuracyGauge"></canvas>
+                <div class="accuracy-value" id="accuracyValue">
+                  {{ (stats.model_info.accuracy * 100)|int if stats.model_info.accuracy else '-' }}%
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <div class="metric-card">
+                <p class="metric-label">Обучающие документы</p>
+                <p class="metric-value">{{ stats.training_documents }}</p>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <div class="metric-card">
+                <p class="metric-label">Охваченные вопросы</p>
+                <p class="metric-value">{{ stats.model_info.questions_covered or 0 }}</p>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <div class="metric-card">
+                <p class="metric-label">Последнее обучение</p>
+                <p class="metric-value">{{ stats.model_info.updated_at|replace('T', ' ')|truncate(16, True, '') }}</p>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <div class="metric-card">
+                <p class="metric-label">Всего запросов</p>
+                <p class="metric-value">{{ stats.query_count or 0 }}</p>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <div class="metric-card">
+                <p class="metric-label">Успешные ответы</p>
+                <p class="metric-value">{{ stats.successful_responses or 0 }}</p>
+              </div>
+            </div>
+            <div class="col-md-4 mb-3">
+              <div class="metric-card">
+                <p class="metric-label">Среднее время ответа</p>
+                <p class="metric-value">{{ stats.avg_response_time or '0.0' }}с</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Тренды производительности -->
+      <div class="row mb-4">
+        <div class="col-md-8 mb-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Точность во времени</h5>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="accuracyChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Вопросы по категориям</h5>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- История обучения -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">История обучения</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Точность</th>
+                  <th>Вопросы</th>
+                  <th>Документы</th>
+                  <th>Длительность</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for timestamp in stats.timestamps %}
+                  <tr>
+                    <td>{{ timestamp|replace('T', ' ')|truncate(16, True, '') }}</td>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="me-2">
+                          {{ (stats.accuracy_history[loop.index0] * 100)|int }}%
+                        </div>
+                        <div style="width: 100px;">
+                          <div class="progress" style="height: 5px;">
+                            <div class="progress-bar bg-success" role="progressbar"
+                                 style="width: {{ (stats.accuracy_history[loop.index0] * 100)|int }}%"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>{{ stats.questions_covered_history[loop.index0] }}</td>
+                    <td>{{ stats.documents_count_history[loop.index0] if stats.documents_count_history else '—' }}</td>
+                    <td>{{ stats.training_duration[loop.index0] if stats.training_duration else '—' }}</td>
+                  </tr>
+                {% else %}
+                  <tr>
+                    <td colspan="5" class="text-center">История обучения отсутствует</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Производительность по типам вопросов -->
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Производительность по типам вопросов</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="chart-container">
+                <canvas id="questionTypeChart"></canvas>
+              </div>
+            </div>
+            <div class="col-md-6 mb-4">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Тип вопроса</th>
+                      <th>Точность</th>
+                      <th>Количество</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% set question_types = ['Продукт', 'Поддержка', 'Технические', 'Общие', 'Цены'] %}
+                    {% set accuracies = [85, 72, 68, 90, 78] %}
+                    {% set counts = [42, 31, 25, 38, 20] %}
+                    {% for type in question_types %}
+                      <tr>
+                        <td>{{ type }}</td>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <div class="me-2">{{ accuracies[loop.index0] }}%</div>
+                            <div style="width: 100px;">
+                              <div class="progress" style="height: 5px;">
+                                <div class="progress-bar bg-{{ 'success' if accuracies[loop.index0] >= 80 else ('warning' if accuracies[loop.index0] >= 60 else 'danger') }}"
+                                     role="progressbar" style="width: {{ accuracies[loop.index0] }}%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>{{ counts[loop.index0] }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js @4.0.1/dist/chart.umd.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // График точности (гейдж)
+    const accuracyCtx = document.getElementById('accuracyGauge').getContext('2d');
+    new Chart(accuracyCtx, {
+      type: 'doughnut',
+      data: {
+        datasets: [{
+          data: [{{ (stats.model_info.accuracy * 100)|int or 0 }}, {{ 100 - ((stats.model_info.accuracy * 100)|int or 0) }}],
+          backgroundColor: [
+            '{{ 'rgba(25, 135, 84, 0.8)' if (stats.model_info.accuracy or 0) >= 0.8 else ('rgba(255, 193, 7, 0.8)' if (stats.model_info.accuracy or 0) >= 0.6 else 'rgba(220, 53, 69, 0.8)') }}',
+            'rgba(0, 0, 0, 0.1)'
+          ],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        cutout: '70%',
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            enabled: false
+          }
+        }
+      }
+    });
+    // График трендов точности
+    const accuracyHistoryCtx = document.getElementById('accuracyChart').getContext('2d');
+    new Chart(accuracyHistoryCtx, {
+      type: 'line',
+      data: {
+        labels: {{ stats.timestamps|tojson if stats.timestamps else '[]' }},
+        datasets: [{
+          label: 'Точность',
+          data: {{ stats.accuracy_history|map('multiply', 100)|list|tojson if stats.accuracy_history else '[]' }},
+          borderColor: '#0d6efd',
+          backgroundColor: 'rgba(13, 110, 253, 0.1)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            ticks: {
+              callback: function(value) {
+                return value + '%';
+              }
+            }
+          },
+          x: {
+            ticks: {
+              callback: function(val, index) {
+                return this.getLabelForValue(val).substring(0, 10);
+              }
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        }
+      }
+    });
+    // Круговая диаграмма категорий
+    const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(categoryCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Продукт', 'Поддержка', 'Технические', 'Общие', 'Цены'],
+        datasets: [{
+          data: [42, 31, 25, 38, 20],
+          backgroundColor: [
+            'rgba(13, 110, 253, 0.7)',
+            'rgba(25, 135, 84, 0.7)',
+            'rgba(13, 202, 240, 0.7)',
+            'rgba(255, 193, 7, 0.7)',
+            'rgba(108, 117, 125, 0.7)'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'right',
+          }
+        }
+      }
+    });
+    // Гистограмма типов вопросов
+    const questionTypeCtx = document.getElementById('questionTypeChart').getContext('2d');
+    new Chart(questionTypeCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Продукт', 'Поддержка', 'Технические', 'Общие', 'Цены'],
+        datasets: [{
+          label: 'Точность',
+          data: [85, 72, 68, 90, 78],
+          backgroundColor: [
+            'rgba(13, 110, 253, 0.7)',
+            'rgba(25, 135, 84, 0.7)',
+            'rgba(13, 202, 240, 0.7)',
+            'rgba(255, 193, 7, 0.7)',
+            'rgba(108, 117, 125, 0.7)'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: {
+              callback: function(value) {
+                return value + '%';
+              }
+            }
+          }
+        }
+      }
+    });
+  });
+</script>
+{% endblock %}

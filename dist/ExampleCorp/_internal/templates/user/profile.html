@@ -1,0 +1,333 @@
+```html
+{% extends "base.html" %}
+{% block title %}Мой профиль{% endblock %}
+
+{% block extra_css %}
+<style>
+  .profile-header {
+    border-radius: var(--border-radius);
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    background-color: var(--bs-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 500;
+  }
+  
+  .stats-card {
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    transition: transform 0.3s;
+    border-left: 4px solid var(--bs-primary);
+  }
+  
+  .stats-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .stats-icon {
+    font-size: 2rem;
+    opacity: 0.7;
+    margin-bottom: 1rem;
+  }
+  
+  .stats-number {
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  
+  .role-badge {
+    padding: 0.3rem 0.6rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  .role-user {
+    background-color: rgba(var(--bs-success-rgb), 0.1);
+    color: var(--bs-success);
+  }
+  
+  .role-manager {
+    background-color: rgba(var(--bs-warning-rgb), 0.1);
+    color: var(--bs-warning);
+  }
+  
+  .role-admin {
+    background-color: rgba(var(--bs-danger-rgb), 0.1);
+    color: var(--bs-danger);
+  }
+  
+  .profile-tab-content {
+    padding: 1.5rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Заголовок профиля -->
+  <div class="profile-header">
+    <div class="row align-items-center">
+      <div class="col-md-auto mb-3 mb-md-0">
+        <div class="avatar-placeholder">
+          {{ user.username[0]|upper }}
+        </div>
+      </div>
+      <div class="col-md">
+        <div class="d-flex align-items-center mb-2">
+          <h1 class="h2 mb-0 me-3">{{ user.username }}</h1>
+          <span class="role-badge role-{{ user.role }}">{{ user.role }}</span>
+        </div>
+        <p class="text-muted mb-0">
+          {% if user.first_name or user.last_name %}
+            {{ user.first_name }} {{ user.last_name }}
+          {% endif %}
+        </p>
+        <p class="mb-2">{{ user.email }}</p>
+        <p class="text-muted small mb-0">
+          Участник с {{ user.created_at.strftime('%d %B %Y') }}
+        </p>
+      </div>
+      <div class="col-md-auto">
+        <a href="{{ url_for('edit_profile') }}" class="btn btn-outline-primary">
+          <i class="bi bi-pencil-square"></i> Редактировать профиль
+        </a>
+        <a href="{{ url_for('change_password') }}" class="btn btn-outline-secondary ms-2">
+          <i class="bi bi-shield-lock"></i> Изменить пароль
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Статистика -->
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="stats-card bg-primary-subtle h-100">
+        <div class="stats-icon text-primary">
+          <i class="bi bi-chat-dots"></i>
+        </div>
+        <div class="stats-number">{{ user.chats.count() }}</div>
+        <div class="stats-label">Всего чатов</div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="stats-card bg-success-subtle h-100">
+        <div class="stats-icon text-success">
+          <i class="bi bi-chat-left-text"></i>
+        </div>
+        <div class="stats-number">{{ Message.query.join(Chat).filter(Chat.user_id == user.id).count() }}</div>
+        <div class="stats-label">Всего сообщений</div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="stats-card bg-info-subtle h-100">
+        <div class="stats-icon text-info">
+          <i class="bi bi-clock-history"></i>
+        </div>
+        <div class="stats-label mb-2">Последняя активность</div>
+        <div>{{ user.last_login.strftime('%d %B %Y, %H:%M') if user.last_login else 'Никогда' }}</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Вкладки -->
+  <ul class="nav nav-tabs" id="profileTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activity" 
+              type="button" role="tab" aria-controls="activity" aria-selected="true">
+        Последняя активность
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" 
+              type="button" role="tab" aria-controls="settings" aria-selected="false">
+        Настройки аккаунта
+      </button>
+    </li>
+    {% if user.is_manager() %}
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="models-tab" data-bs-toggle="tab" data-bs-target="#models" 
+                type="button" role="tab" aria-controls="models" aria-selected="false">
+          Мои ИИ-модели
+        </button>
+      </li>
+    {% endif %}
+  </ul>
+  
+  <div class="tab-content" id="profileTabsContent">
+    <!-- Вкладка активности -->
+    <div class="tab-pane fade show active" id="activity" role="tabpanel" aria-labelledby="activity-tab">
+      <div class="profile-tab-content">
+        <h4 class="mb-4">Последняя активность</h4>
+        
+        <div class="list-group">
+          {% for chat in user.chats.order_by(Chat.updated_at.desc()).limit(5).all() %}
+            <a href="{{ url_for('view_chat', chat_id=chat.id) }}" class="list-group-item list-group-item-action">
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ chat.title }}</h5>
+                <small>{{ chat.updated_at.strftime('%d.%m.%Y %H:%M') }}</small>
+              </div>
+              <p class="mb-1">
+                {% set last_message = chat.messages.order_by(Message.created_at.desc()).first() %}
+                {% if last_message %}
+                  {% if last_message.sender == 'user' %}Вы: {% else %}ИИ: {% endif %}
+                  {{ last_message.content|striptags|truncate(100) }}
+                {% else %}
+                  <em>Нет сообщений</em>
+                {% endif %}
+              </p>
+              <small>{{ chat.messages.count() }} сообщений</small>
+            </a>
+          {% else %}
+            <div class="alert alert-info">
+              <p class="mb-0">Нет недавней активности. Начните новый чат, чтобы увидеть вашу активность здесь.</p>
+            </div>
+          {% endfor %}
+        </div>
+        
+        {% if user.chats.count() > 5 %}
+          <div class="text-center mt-3">
+            <a href="{{ url_for('chats') }}" class="btn btn-outline-primary">
+              Посмотреть все чаты
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <!-- Вкладка настроек -->
+    <div class="tab-pane fade" id="settings" role="tabpanel" aria-labelledby="settings-tab">
+      <div class="profile-tab-content">
+        <h4 class="mb-4">Настройки аккаунта</h4>
+        
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title mb-0">Персональные данные</h5>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-3 text-muted">Имя пользователя</div>
+              <div class="col-md-9">{{ user.username }}</div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-3 text-muted">Email</div>
+              <div class="col-md-9">{{ user.email }}</div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-3 text-muted">Полное имя</div>
+              <div class="col-md-9">
+                {{ user.first_name }} {{ user.last_name }} 
+                {% if not user.first_name and not user.last_name %}
+                  <span class="text-muted fst-italic">Не указано</span>
+                {% endif %}
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-3 text-muted">Тип аккаунта</div>
+              <div class="col-md-9">
+                <span class="role-badge role-{{ user.role }}">{{ user.role }}</span>
+              </div>
+            </div>
+            <div class="mt-3">
+              <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">
+                Редактировать профиль
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title mb-0">Безопасность</h5>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-3 text-muted">Пароль</div>
+              <div class="col-md-9">••••••••</div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-3 text-muted">Последний вход</div>
+              <div class="col-md-9">
+                {{ user.last_login.strftime('%d %B %Y, %H:%M') if user.last_login else 'Никогда' }}
+              </div>
+            </div>
+            <div class="mt-3">
+              <a href="{{ url_for('change_password') }}" class="btn btn-primary">
+                Изменить пароль
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Вкладка моделей (только для менеджеров) -->
+    {% if user.is_manager() %}
+      <div class="tab-pane fade" id="models" role="tabpanel" aria-labelledby="models-tab">
+        <div class="profile-tab-content">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0">Мои ИИ-модели</h4>
+            <a href="{{ url_for('create_model') }}" class="btn btn-primary">
+              <i class="bi bi-plus-lg"></i> Новая модель
+            </a>
+          </div>
+          
+          <div class="row">
+            {% set manager_models = AIModel.query.filter_by(created_by=user.id).all() %}
+            {% if manager_models %}
+              {% for model in manager_models %}
+                <div class="col-md-6 mb-3">
+                  <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                      <span class="fw-bold">{{ model.name }}</span>
+                      <span class="badge {{ 'bg-success' if model.is_active else 'bg-danger' }}">
+                        {{ 'Активна' if model.is_active else 'Неактивна' }}
+                      </span>
+                    </div>
+                    <div class="card-body">
+                      <p class="card-text text-muted">{{ model.description|default('Описание отсутствует', true)|truncate(100) }}</p>
+                      <div class="d-flex justify-content-between mb-3">
+                        <small class="text-muted">Создана: {{ model.created_at.strftime('%d.%m.%Y') }}</small>
+                        <small class="text-muted">Документов: {{ model.training_documents.count() }}</small>
+                      </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                      <a href="{{ url_for('model_detail', model_id=model.id) }}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-eye"></i> Подробнее
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            {% else %}
+              <div class="col-12">
+                <div class="alert alert-info">
+                  <p class="mb-0">Вы еще не создали ни одной ИИ-модели. ИИ-модели помогают настроить ответы ассистента.</p>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+          
+          <div class="text-center mt-3">
+            <a href="{{ url_for('model_list') }}" class="btn btn-outline-primary">
+              Перейти в панель ИИ-моделей
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

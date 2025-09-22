@@ -1,0 +1,732 @@
+{% extends "base.html" %}
+{% block title %}Создать AI модель{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .model-card {
+    transition: all 0.3s;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+
+  .model-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .model-card.selected {
+    border-color: var(--bs-primary);
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+  }
+
+  .model-card.selected .check-icon {
+    display: block;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--bs-primary);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .model-card .check-icon {
+    display: none;
+  }
+
+  .model-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .parameter-card {
+    background-color: rgba(var(--bs-light-rgb), 0.5);
+    border-radius: var(--bs-border-radius);
+    margin-bottom: 1.5rem;
+  }
+
+  .parameter-value {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .behavior-chip {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    border-radius: 100px;
+    background-color: rgba(var(--bs-light-rgb), 0.7);
+    border: 1px solid var(--bs-border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .behavior-chip:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    border-color: var(--bs-primary);
+  }
+
+  .behavior-chip.selected {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    border-color: var(--bs-primary);
+    color: var(--bs-primary);
+  }
+
+  .behavior-chip input {
+    display: none;
+  }
+
+  .next-step-btn {
+    min-width: 120px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('model_list') }}">
+              <i class="bi bi-cpu me-2"></i>
+              AI Модели
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_analytics') }}">
+              <i class="bi bi-graph-up me-2"></i>
+              Аналитика
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Основное содержимое -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Создать новую AI модель</h1>
+      </div>
+
+      <!-- Навигация по шагам -->
+      <div class="mb-4">
+        <div class="d-flex justify-content-between">
+          <div class="step-item active" id="step-item-1">
+            <button class="btn btn-primary rounded-circle" onclick="showStep(1)">1</button>
+            <div class="mt-2">Тип модели</div>
+          </div>
+          <div class="step-separator flex-grow-1 mt-3">
+            <hr>
+          </div>
+          <div class="step-item" id="step-item-2">
+            <button class="btn btn-outline-primary rounded-circle" onclick="showStep(2)">2</button>
+            <div class="mt-2">Настройки</div>
+          </div>
+          <div class="step-separator flex-grow-1 mt-3">
+            <hr>
+          </div>
+          <div class="step-item" id="step-item-3">
+            <button class="btn btn-outline-primary rounded-circle" onclick="showStep(3)">3</button>
+            <div class="mt-2">Поведение</div>
+          </div>
+          <div class="step-separator flex-grow-1 mt-3">
+            <hr>
+          </div>
+          <div class="step-item" id="step-item-4">
+            <button class="btn btn-outline-primary rounded-circle" onclick="showStep(4)">4</button>
+            <div class="mt-2">Проверка</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Форма -->
+      <form action="{{ url_for('create_model') }}" method="post" id="createModelForm">
+        <!-- Шаг 1: Тип модели -->
+        <div class="step-content active" id="step-1">
+          <h3 class="h4 mb-4">Выберите тип модели</h3>
+
+          <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+            <!-- Универсальный помощник -->
+            <div class="col">
+              <div class="card h-100 model-card" onclick="selectModelType('general_assistant', this)">
+                <div class="check-icon">
+                  <i class="bi bi-check"></i>
+                </div>
+                <div class="card-body text-center">
+                  <div class="model-icon text-primary">
+                    <i class="bi bi-robot"></i>
+                  </div>
+                  <h4 class="card-title">Универсальный помощник</h4>
+                  <p class="card-text text-muted">
+                    Универсальный ИИ, способный обрабатывать широкий круг тем и вопросов.
+                    Подходит для общего обслуживания клиентов и предоставления информации.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Специалист по продуктам -->
+            <div class="col">
+              <div class="card h-100 model-card" onclick="selectModelType('product_specialist', this)">
+                <div class="check-icon">
+                  <i class="bi bi-check"></i>
+                </div>
+                <div class="card-body text-center">
+                  <div class="model-icon text-success">
+                    <i class="bi bi-box-seam"></i>
+                  </div>
+                  <h4 class="card-title">Специалист по продуктам</h4>
+                  <p class="card-text text-muted">
+                    ИИ, специализирующийся на информации о продуктах, их характеристиках и спецификациях.
+                    Идеален для демонстрации продуктов и продаж.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Агент поддержки -->
+            <div class="col">
+              <div class="card h-100 model-card" onclick="selectModelType('support_agent', this)">
+                <div class="check-icon">
+                  <i class="bi bi-check"></i>
+                </div>
+                <div class="card-body text-center">
+                  <div class="model-icon text-info">
+                    <i class="bi bi-headset"></i>
+                  </div>
+                  <h4 class="card-title">Агент поддержки</h4>
+                  <p class="card-text text-muted">
+                    Специализируется на устранении неполадок и технической поддержке.
+                    Помогает пользователям решать проблемы и находить решения.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Пользовательская модель -->
+            <div class="col">
+              <div class="card h-100 model-card" onclick="selectModelType('custom', this)">
+                <div class="check-icon">
+                  <i class="bi bi-check"></i>
+                </div>
+                <div class="card-body text-center">
+                  <div class="model-icon text-warning">
+                    <i class="bi bi-gear"></i>
+                  </div>
+                  <h4 class="card-title">Пользовательская модель</h4>
+                  <p class="card-text text-muted">
+                    Создайте полностью настраиваемую модель ИИ с вашими собственными параметрами.
+                    Максимальная гибкость для специализированных случаев использования.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <input type="hidden" name="model_type" id="model_type" value="">
+
+          <div class="d-flex justify-content-end">
+            <button type="button" class="btn btn-primary next-step-btn" onclick="nextStep(1)" disabled id="step1NextBtn">
+              Далее <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Шаг 2: Основные настройки -->
+        <div class="step-content" id="step-2">
+          <h3 class="h4 mb-4">Основные настройки</h3>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="name" class="form-label">Название модели</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+                <div class="form-text">Дайте вашей модели описательное название.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="description" class="form-label">Описание</label>
+                <textarea class="form-control" id="description" name="description" rows="4"></textarea>
+                <div class="form-text">Опишите назначение и возможности вашей модели.</div>
+              </div>
+
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="is_active" id="is_active" checked>
+                <label class="form-check-label" for="is_active">
+                  Активна
+                </label>
+                <div class="form-text">Неактивные модели не будут доступны для чатов.</div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title mb-0" id="templateTitle">Настройки шаблона</h5>
+                </div>
+                <div class="card-body">
+                  <p class="card-text mb-4" id="templateDescription">
+                    Это рекомендуемые настройки для выбранного типа модели.
+                    Вы можете настроить их на следующем шаге.
+                  </p>
+
+                  <dl class="row mb-0">
+                    <dt class="col-sm-4">Тип шаблона:</dt>
+                    <dd class="col-sm-8" id="templateType">Не выбрано</dd>
+
+                    <dt class="col-sm-4">Температура:</dt>
+                    <dd class="col-sm-8" id="templateTemperature">--</dd>
+
+                    <dt class="col-sm-4">Макс. токенов:</dt>
+                    <dd class="col-sm-8" id="templateTokens">--</dd>
+
+                    <dt class="col-sm-4">Top P:</dt>
+                    <dd class="col-sm-8" id="templateTopP">--</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(2)">
+              <i class="bi bi-chevron-left"></i> Назад
+            </button>
+            <button type="button" class="btn btn-primary next-step-btn" onclick="nextStep(2)">
+              Далее <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Шаг 3: Параметры поведения -->
+        <div class="step-content" id="step-3">
+          <h3 class="h4 mb-4">Поведение модели</h3>
+
+          <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+              <!-- Параметр температуры -->
+              <div class="parameter-card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="temperatureRange" class="form-label mb-0">Температура</label>
+                  <span class="parameter-value" id="temperatureValue">0.7</span>
+                </div>
+                <input type="range" class="form-range" id="temperatureRange" name="temperature"
+                       min="0" max="1" step="0.1" value="0.7">
+                <p class="small text-muted mt-2 mb-0">
+                  Контролирует случайность. Низкие значения делают ответы более детерминированными,
+                  высокие значения делают ответы более творческими и разнообразными.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <!-- Параметр Top P -->
+              <div class="parameter-card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="topPRange" class="form-label mb-0">Top P</label>
+                  <span class="parameter-value" id="topPValue">1.0</span>
+                </div>
+                <input type="range" class="form-range" id="topPRange" name="top_p"
+                       min="0" max="1" step="0.05" value="1.0">
+                <p class="small text-muted mt-2 mb-0">
+                  Порог ядерной выборки. Контролирует разнообразие ответов, учитывая только
+                  токены с наибольшей вероятностью.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12 mb-4">
+              <!-- Параметр максимальных токенов -->
+              <div class="parameter-card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="maxTokensRange" class="form-label mb-0">Макс. токенов</label>
+                  <span class="parameter-value" id="maxTokensValue">1024</span>
+                </div>
+                <input type="range" class="form-range" id="maxTokensRange" name="max_tokens"
+                       min="64" max="2048" step="64" value="1024">
+                <p class="small text-muted mt-2 mb-0">
+                  Максимальная длина генерируемых ответов. Большие значения позволяют получать более длинные ответы,
+                  но могут увеличить время ответа.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <h5 class="mb-3">Стиль ответа</h5>
+              <div class="d-flex flex-wrap">
+                <label class="behavior-chip">
+                  <input type="radio" name="style" value="formal" checked>
+                  <span>Формальный</span>
+                </label>
+                <label class="behavior-chip">
+                  <input type="radio" name="style" value="casual">
+                  <span>Неформальный</span>
+                </label>
+                <label class="behavior-chip">
+                  <input type="radio" name="style" value="technical">
+                  <span>Технический</span>
+                </label>
+                <label class="behavior-chip">
+                  <input type="radio" name="style" value="friendly">
+                  <span>Дружелюбный</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <h5 class="mb-3">Длина ответа</h5>
+              <div class="d-flex flex-wrap">
+                <label class="behavior-chip">
+                  <input type="radio" name="length" value="concise" checked>
+                  <span>Краткий</span>
+                </label>
+                <label class="behavior-chip">
+                  <input type="radio" name="length" value="balanced">
+                  <span>Сбалансированный</span>
+                </label>
+                <label class="behavior-chip">
+                  <input type="radio" name="length" value="detailed">
+                  <span>Подробный</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(3)">
+              <i class="bi bi-chevron-left"></i> Назад
+            </button>
+            <button type="button" class="btn btn-primary next-step-btn" onclick="nextStep(3)">
+              Далее <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Шаг 4: Проверка -->
+        <div class="step-content" id="step-4">
+          <h3 class="h4 mb-4">Проверка конфигурации модели</h3>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card mb-4">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Основная информация</h5>
+                </div>
+                <div class="card-body">
+                  <dl class="row mb-0">
+                    <dt class="col-sm-4">Название модели:</dt>
+                    <dd class="col-sm-8" id="reviewName">--</dd>
+
+                    <dt class="col-sm-4">Тип модели:</dt>
+                    <dd class="col-sm-8" id="reviewType">--</dd>
+
+                    <dt class="col-sm-4">Описание:</dt>
+                    <dd class="col-sm-8" id="reviewDescription">--</dd>
+
+                    <dt class="col-sm-4">Статус:</dt>
+                    <dd class="col-sm-8" id="reviewStatus">Активна</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card mb-4">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Параметры модели</h5>
+                </div>
+                <div class="card-body">
+                  <dl class="row mb-0">
+                    <dt class="col-sm-4">Температура:</dt>
+                    <dd class="col-sm-8" id="reviewTemperature">0.7</dd>
+
+                    <dt class="col-sm-4">Макс. токенов:</dt>
+                    <dd class="col-sm-8" id="reviewMaxTokens">1024</dd>
+
+                    <dt class="col-sm-4">Top P:</dt>
+                    <dd class="col-sm-8" id="reviewTopP">1.0</dd>
+
+                    <dt class="col-sm-4">Стиль:</dt>
+                    <dd class="col-sm-8" id="reviewStyle">Формальный</dd>
+
+                    <dt class="col-sm-4">Длина:</dt>
+                    <dd class="col-sm-8" id="reviewLength">Краткий</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="alert alert-info">
+                <h5><i class="bi bi-info-circle"></i> Следующие шаги</h5>
+                <p>После создания модели вам нужно будет добавить обучающие документы, чтобы научить её вашим продуктам, услугам и информации о компании. Модель будет использовать эти документы для предоставления точных ответов на запросы клиентов.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(4)">
+              <i class="bi bi-chevron-left"></i> Назад
+            </button>
+            <button type="submit" class="btn btn-success next-step-btn">
+              <i class="bi bi-check-lg"></i> Создать модель
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  let currentStep = 1;
+  const modelTypeTemplates = {
+    general_assistant: {
+      name: "Универсальный помощник",
+      description: "Универсальный ИИ-помощник, способный обрабатывать широкий круг тем.",
+      temperature: 0.7,
+      max_tokens: 1024,
+      top_p: 1.0,
+      style: "balanced",
+      length: "balanced"
+    },
+    product_specialist: {
+      name: "Специалист по продуктам",
+      description: "ИИ, специализирующийся на предоставлении подробной информации о продуктах и сравнениях.",
+      temperature: 0.5,
+      max_tokens: 1536,
+      top_p: 0.9,
+      style: "formal",
+      length: "detailed"
+    },
+    support_agent: {
+      name: "Агент поддержки",
+      description: "ИИ, специализирующийся на устранении неполадок и технической поддержке.",
+      temperature: 0.4,
+      max_tokens: 1024,
+      top_p: 0.85,
+      style: "technical",
+      length: "detailed"
+    },
+    custom: {
+      name: "Пользовательская модель",
+      description: "Полностью настраиваемая модель ИИ.",
+      temperature: 0.7,
+      max_tokens: 1024,
+      top_p: 1.0,
+      style: "formal",
+      length: "balanced"
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Слайдеры параметров
+    const temperatureRange = document.getElementById('temperatureRange');
+    const temperatureValue = document.getElementById('temperatureValue');
+    temperatureRange.addEventListener('input', function() {
+      temperatureValue.textContent = this.value;
+      document.getElementById('reviewTemperature').textContent = this.value;
+    });
+
+    const topPRange = document.getElementById('topPRange');
+    const topPValue = document.getElementById('topPValue');
+    topPRange.addEventListener('input', function() {
+      topPValue.textContent = this.value;
+      document.getElementById('reviewTopP').textContent = this.value;
+    });
+
+    const maxTokensRange = document.getElementById('maxTokensRange');
+    const maxTokensValue = document.getElementById('maxTokensValue');
+    maxTokensRange.addEventListener('input', function() {
+      maxTokensValue.textContent = this.value;
+      document.getElementById('reviewMaxTokens').textContent = this.value;
+    });
+
+    // Чипы поведения
+    const behaviorChips = document.querySelectorAll('.behavior-chip');
+    behaviorChips.forEach(chip => {
+      chip.addEventListener('click', function() {
+        const inputName = this.querySelector('input').name;
+        document.querySelectorAll(`.behavior-chip input[name="${inputName}"]`).forEach(input => {
+          input.checked = false;
+          input.parentElement.classList.remove('selected');
+        });
+
+        this.querySelector('input').checked = true;
+        this.classList.add('selected');
+
+        if (inputName === 'style') {
+          document.getElementById('reviewStyle').textContent =
+            this.querySelector('input').value.charAt(0).toUpperCase() +
+            this.querySelector('input').value.slice(1);
+        } else if (inputName === 'length') {
+          document.getElementById('reviewLength').textContent =
+            this.querySelector('input').value.charAt(0).toUpperCase() +
+            this.querySelector('input').value.slice(1);
+        }
+      });
+
+      // Инициализация выбранного состояния
+      if (chip.querySelector('input').checked) {
+        chip.classList.add('selected');
+      }
+    });
+
+    // Поля формы для проверки
+    const nameField = document.getElementById('name');
+    nameField.addEventListener('input', function() {
+      document.getElementById('reviewName').textContent = this.value || '--';
+    });
+
+    const descriptionField = document.getElementById('description');
+    descriptionField.addEventListener('input', function() {
+      document.getElementById('reviewDescription').textContent = this.value || '--';
+    });
+
+    const isActiveField = document.getElementById('is_active');
+    isActiveField.addEventListener('change', function() {
+      document.getElementById('reviewStatus').textContent = this.checked ? 'Активна' : 'Неактивна';
+    });
+
+    // Отправка формы
+    document.getElementById('createModelForm').addEventListener('submit', function(e) {
+      // Дополнительная валидация формы может быть здесь
+      return true;
+    });
+  });
+
+  function showStep(step) {
+    // Скрыть все шаги
+    document.querySelectorAll('.step-content').forEach(content => {
+      content.classList.remove('active');
+    });
+
+    // Показать выбранный шаг
+    document.getElementById(`step-${step}`).classList.add('active');
+
+    // Обновить индикаторы шагов
+    document.querySelectorAll('.step-item').forEach((item, index) => {
+      if (index + 1 <= step) {
+        item.classList.add('active');
+        item.querySelector('button').classList.remove('btn-outline-primary');
+        item.querySelector('button').classList.add('btn-primary');
+      } else {
+        item.classList.remove('active');
+        item.querySelector('button').classList.remove('btn-primary');
+        item.querySelector('button').classList.add('btn-outline-primary');
+      }
+    });
+
+    // Обновить текущий шаг
+    currentStep = step;
+  }
+
+  function nextStep(currentStep) {
+    showStep(currentStep + 1);
+  }
+
+  function prevStep(currentStep) {
+    showStep(currentStep - 1);
+  }
+
+  function selectModelType(type, element) {
+    // Установить значение скрытого поля
+    document.getElementById('model_type').value = type;
+
+    // Обновить UI
+    document.querySelectorAll('.model-card').forEach(card => {
+      card.classList.remove('selected');
+    });
+    element.classList.add('selected');
+
+    // Включить кнопку "Далее"
+    document.getElementById('step1NextBtn').disabled = false;
+
+    // Обновить информацию о шаблоне
+    const template = modelTypeTemplates[type];
+    document.getElementById('templateTitle').textContent = template.name + ' Шаблон';
+    document.getElementById('templateType').textContent = template.name;
+    document.getElementById('templateTemperature').textContent = template.temperature;
+    document.getElementById('templateTokens').textContent = template.max_tokens;
+    document.getElementById('templateTopP').textContent = template.top_p;
+
+    // Заполнить основную информацию на шаге 2
+    document.getElementById('name').value = template.name;
+    document.getElementById('description').value = template.description;
+
+    // Заполнить параметры на шаге 3
+    document.getElementById('temperatureRange').value = template.temperature;
+    document.getElementById('temperatureValue').textContent = template.temperature;
+    document.getElementById('topPRange').value = template.top_p;
+    document.getElementById('topPValue').textContent = template.top_p;
+    document.getElementById('maxTokensRange').value = template.max_tokens;
+    document.getElementById('maxTokensValue').textContent = template.max_tokens;
+
+    // Выбрать соответствующие чипы поведения
+    document.querySelectorAll(`.behavior-chip input[name="style"][value="${template.style}"]`).forEach(input => {
+      input.checked = true;
+      input.parentElement.classList.add('selected');
+    });
+    document.querySelectorAll(`.behavior-chip input[name="style"][value!="${template.style}"]`).forEach(input => {
+      input.checked = false;
+      input.parentElement.classList.remove('selected');
+    });
+
+    document.querySelectorAll(`.behavior-chip input[name="length"][value="${template.length}"]`).forEach(input => {
+      input.checked = true;
+      input.parentElement.classList.add('selected');
+    });
+    document.querySelectorAll(`.behavior-chip input[name="length"][value!="${template.length}"]`).forEach(input => {
+      input.checked = false;
+      input.parentElement.classList.remove('selected');
+    });
+
+    // Обновить страницу проверки
+    document.getElementById('reviewName').textContent = template.name;
+    document.getElementById('reviewType').textContent = template.name;
+    document.getElementById('reviewDescription').textContent = template.description;
+    document.getElementById('reviewTemperature').textContent = template.temperature;
+    document.getElementById('reviewMaxTokens').textContent = template.max_tokens;
+    document.getElementById('reviewTopP').textContent = template.top_p;
+    document.getElementById('reviewStyle').textContent = 
+      template.style.charAt(0).toUpperCase() + template.style.slice(1);
+    document.getElementById('reviewLength').textContent = 
+      template.length.charAt(0).toUpperCase() + template.length.slice(1);
+  }
+</script>
+{% endblock %}

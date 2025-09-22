@@ -1,0 +1,403 @@
+{% extends "base.html" %}
+{% block title %}Модель ИИ: {{ model.name }}{% endblock %}
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .model-overview {
+    border-left: 4px solid var(--bs-primary);
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+  }
+  .stats-card {
+    transition: transform 0.3s;
+  }
+  .stats-card:hover {
+    transform: translateY(-5px);
+  }
+  .document-card {
+    transition: all 0.2s;
+    border-left: 4px solid transparent;
+  }
+  .document-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  .document-card.active {
+    border-left-color: var(--bs-primary);
+  }
+  .document-preview {
+    height: 100px;
+    overflow: hidden;
+    position: relative;
+  }
+  .document-preview::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(to bottom, transparent, var(--bs-body-bg));
+  }
+  .model-actions {
+    position: sticky;
+    top: 1rem;
+    z-index: 10;
+  }
+  .parameter-card {
+    background-color: rgba(var(--bs-light-rgb), 0.5);
+    border-radius: var(--bs-border-radius);
+  }
+  .parameter-slider {
+    width: 100%;
+  }
+  .parameter-value {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 500;
+  }
+  .document-empty {
+    padding: 3rem;
+    text-align: center;
+  }
+  .document-empty-icon {
+    font-size: 4rem;
+    color: var(--bs-secondary-color);
+    opacity: 0.5;
+    margin-bottom: 1rem;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('model_list') }}">
+              <i class="bi bi-cpu me-2"></i>
+              Модели ИИ
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_analytics') }}">
+              <i class="bi bi-graph-up me-2"></i>
+              Аналитика
+            </a>
+          </li>
+        </ul>
+        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-body-secondary text-uppercase">
+          <span>Действия с моделью</span>
+        </h6>
+        <ul class="nav flex-column mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('edit_model', model_id=model.id) }}">
+              <i class="bi bi-pencil me-2"></i>
+              Редактировать модель
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('train_ai_model', model_id=model.id) }}">
+              <i class="bi bi-plus-circle me-2"></i>
+              Добавить документ
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('model_stats', model_id=model.id) }}">
+              <i class="bi bi-graph-up me-2"></i>
+              Статистика
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-danger" href="#" data-bs-toggle="modal" data-bs-target="#deleteModelModal">
+              <i class="bi bi-trash me-2"></i>
+              Удалить модель
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- Основное содержимое -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">{{ model.name }}</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <div class="btn-group me-2">
+            <a href="{{ url_for('edit_model', model_id=model.id) }}" class="btn btn-sm btn-outline-secondary">
+              <i class="bi bi-pencil"></i> Редактировать
+            </a>
+            <a href="{{ url_for('model_stats', model_id=model.id) }}" class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-graph-up"></i> Статистика
+            </a>
+          </div>
+          <form action="{{ url_for('run_model_training', model_id=model.id) }}" method="post" style="display: inline;">
+            <button type="submit" class="btn btn-sm btn-primary">
+              <i class="bi bi-lightning-charge"></i> Запустить обучение
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="row">
+        <!-- Информация о модели -->
+        <div class="col-md-4 mb-4">
+          <div class="card model-actions">
+            <div class="card-body model-overview">
+              <h5 class="card-title">Обзор модели</h5>
+              <p class="text-muted">
+                {{ model.description or 'Описание отсутствует' }}
+              </p>
+              <div class="d-flex justify-content-between mb-2">
+                <div>
+                  <strong>Статус:</strong>
+                </div>
+                <span class="badge {{ 'bg-success' if model.is_active else 'bg-danger' }}">
+                  {{ 'Активна' if model.is_active else 'Неактивна' }}
+                </span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <div>
+                  <strong>Создана:</strong>
+                </div>
+                <div>{{ model.created_at.strftime('%d.%m.%Y') }}</div>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <div>
+                  <strong>Обновлена:</strong>
+                </div>
+                <div>{{ model.updated_at.strftime('%d.%m.%Y') }}</div>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <div>
+                  <strong>Документы:</strong>
+                </div>
+                <div>{{ documents|length }}</div>
+              </div>
+              <hr class="my-3">
+              <h5 class="card-title">Поведение модели</h5>
+              <p class="text-muted small mb-3">Эти параметры управляют тем, как ИИ отвечает на запросы.</p>
+              <!-- Температура -->
+              <div class="parameter-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="temperatureRange" class="form-label mb-0">Температура</label>
+                  <span class="parameter-value" id="temperatureValue">{{ parameters.temperature }}</span>
+                </div>
+                <input type="range" class="form-range parameter-slider" id="temperatureRange"
+                       min="0" max="1" step="0.1" value="{{ parameters.temperature }}" disabled>
+                <p class="small text-muted mt-2 mb-0">
+                  Контролирует случайность. Меньшие значения делают ответы более детерминированными.
+                </p>
+              </div>
+              <!-- Максимальное количество токенов -->
+              <div class="parameter-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="maxTokensRange" class="form-label mb-0">Макс. токенов</label>
+                  <span class="parameter-value" id="maxTokensValue">{{ parameters.max_tokens }}</span>
+                </div>
+                <input type="range" class="form-range parameter-slider" id="maxTokensRange"
+                       min="64" max="2048" step="64" value="{{ parameters.max_tokens }}" disabled>
+                <p class="small text-muted mt-2 mb-0">
+                  Максимальная длина генерируемых ответов.
+                </p>
+              </div>
+              <!-- Top P -->
+              <div class="parameter-card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="topPRange" class="form-label mb-0">Top P</label>
+                  <span class="parameter-value" id="topPValue">{{ parameters.top_p }}</span>
+                </div>
+                <input type="range" class="form-range parameter-slider" id="topPRange"
+                       min="0" max="1" step="0.05" value="{{ parameters.top_p }}" disabled>
+                <p class="small text-muted mt-2 mb-0">
+                  Порог выборки по ядру. Контролирует разнообразие ответов.
+                </p>
+              </div>
+              <div class="d-grid gap-2 mt-4">
+                <a href="{{ url_for('edit_model', model_id=model.id) }}" class="btn btn-primary">
+                  <i class="bi bi-gear"></i> Настроить параметры
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Обучающие документы и статистика -->
+        <div class="col-md-8">
+          <!-- Сводка по статистике -->
+          {% if stats %}
+            <div class="row mb-4">
+              <div class="col-md-4">
+                <div class="card stats-card h-100 bg-primary-subtle">
+                  <div class="card-body">
+                    <h5 class="card-title">Точность</h5>
+                    <h2 class="display-4 mb-0">{{ (stats.accuracy * 100)|int }}%</h2>
+                    <p class="text-muted">Результат последнего обучения</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card stats-card h-100 bg-success-subtle">
+                  <div class="card-body">
+                    <h5 class="card-title">Вопросы</h5>
+                    <h2 class="display-4 mb-0">{{ stats.questions_covered }}</h2>
+                    <p class="text-muted">Всего обученных вопросов</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card stats-card h-100 bg-info-subtle">
+                  <div class="card-body">
+                    <h5 class="card-title">Последнее обучение</h5>
+                    <h2 class="display-6 mb-0">{{ stats.timestamp.strftime('%d.%m') }}</h2>
+                    <p class="text-muted">{{ stats.timestamp.strftime('%H:%M') }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% else %}
+            <div class="alert alert-info mb-4" role="alert">
+              <h4 class="alert-heading"><i class="bi bi-info-circle"></i> Нет данных об обучении</h4>
+              <p>Эта модель ещё не обучалась. Добавьте обучающие документы и запустите сессию обучения, чтобы увидеть статистику.</p>
+              <hr>
+              <p class="mb-0">Нажмите «Запустить обучение» после добавления документов, чтобы начать обучение модели.</p>
+            </div>
+          {% endif %}
+          <!-- Обучающие документы -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h4">Обучающие документы</h3>
+            <a href="{{ url_for('train_ai_model', model_id=model.id) }}" class="btn btn-primary btn-sm">
+              <i class="bi bi-plus-lg"></i> Добавить документ
+            </a>
+          </div>
+          {% if documents %}
+            <div class="row row-cols-1 row-cols-lg-2 g-4">
+              {% for doc in documents %}
+                <div class="col">
+                  <div class="card document-card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">{{ doc.title }}</h5>
+                      <div class="document-preview mb-3">
+                        {{ doc.content|truncate(200) }}
+                      </div>
+                      <div class="d-flex justify-content-between mb-2">
+                        <small class="text-muted">
+                          <i class="bi bi-calendar me-1"></i> {{ doc.created_at.strftime('%d.%m.%Y') }}
+                        </small>
+                        {% set question_count = doc.get_expected_questions()|length %}
+                        <span class="badge bg-info">
+                          {{ question_count }} вопрос{% if question_count != 1 %}а/ов{% endif %}
+                        </span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('edit_training_document', model_id=model.id, doc_id=doc.id) }}" class="btn btn-sm btn-outline-primary">
+                          <i class="bi bi-pencil"></i> Редактировать
+                        </a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteDocModal{{ doc.id }}">
+                          <i class="bi bi-trash"></i> Удалить
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Модальное окно удаления документа -->
+                  <div class="modal fade" id="deleteDocModal{{ doc.id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title">Удалить обучающий документ</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                        </div>
+                        <div class="modal-body">
+                          <p>Вы действительно хотите удалить этот обучающий документ?</p>
+                          <p><strong>{{ doc.title }}</strong></p>
+                          <p>Это действие нельзя отменить и оно повлияет на работу модели.</p>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                          <form action="{{ url_for('delete_training_document', model_id=model.id, doc_id=doc.id) }}" method="post">
+                            <button type="submit" class="btn btn-danger">Удалить</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="document-empty">
+              <div class="document-empty-icon">
+                <i class="bi bi-journal-text"></i>
+              </div>
+              <h3>Нет обучающих документов</h3>
+              <p class="text-muted mb-4">Добавьте документы для обучения вашей модели ИИ.</p>
+              <a href="{{ url_for('train_ai_model', model_id=model.id) }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-lg"></i> Добавить первый документ
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<!-- Модальное окно удаления модели -->
+<div class="modal fade" id="deleteModelModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Удалить модель ИИ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-danger">
+          <i class="bi bi-exclamation-triangle-fill"></i> Предупреждение
+        </div>
+        <p>Вы действительно хотите удалить эту модель ИИ?</p>
+        <p><strong>{{ model.name }}</strong></p>
+        <p>Это действие нельзя отменить. Все обучающие документы и статистика будут безвозвратно удалены.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+        <form action="{{ url_for('delete_model', model_id=model.id) }}" method="post">
+          <button type="submit" class="btn btn-danger">Удалить модель</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Отображаем значения ползунков при изменении
+    const sliders = document.querySelectorAll('.parameter-slider');
+    sliders.forEach(slider => {
+      const valueDisplay = document.getElementById(slider.id.replace('Range', 'Value'));
+      slider.addEventListener('input', function() {
+        valueDisplay.textContent = this.value;
+      });
+    });
+  });
+</script>
+{% endblock %}

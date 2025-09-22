@@ -1,0 +1,243 @@
+```html
+{% extends "base.html" %}
+{% block title %}Модели ИИ{% endblock %}
+
+{% block extra_css %}
+<style>
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 48px 0 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+  
+  .sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  
+  .model-status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+  }
+  
+  .model-status-active {
+    background-color: var(--bs-success);
+  }
+  
+  .model-status-inactive {
+    background-color: var(--bs-danger);
+  }
+
+  .model-card {
+    transition: transform 0.3s ease;
+  }
+
+  .model-card:hover {
+    transform: translateY(-5px);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Боковая панель -->
+    <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+      <div class="position-sticky pt-3 sidebar-sticky">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_dashboard') }}">
+              <i class="bi bi-speedometer2 me-2"></i>
+              Панель управления
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('model_list') }}">
+              <i class="bi bi-cpu me-2"></i>
+              Модели ИИ
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('manager_analytics') }}">
+              <i class="bi bi-graph-up me-2"></i>
+              Аналитика
+            </a>
+          </li>
+        </ul>
+        
+        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-body-secondary text-uppercase">
+          <span>Быстрые действия</span>
+        </h6>
+        <ul class="nav flex-column mb-2">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('create_model') }}">
+              <i class="bi bi-plus-circle me-2"></i>
+              Новая модель ИИ
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    
+    <!-- Основное содержимое -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Модели ИИ</h1>
+        <div class="btn-toolbar mb-2 mb-md-0">
+          <a href="{{ url_for('create_model') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Новая модель
+          </a>
+        </div>
+      </div>
+      
+      <!-- Сетка моделей -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        {% if models %}
+          {% for model in models %}
+            <div class="col">
+              <div class="card h-100 model-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">{{ model.name }}</span>
+                  <span class="model-status-indicator {{ 'model-status-active' if model.is_active else 'model-status-inactive' }}"></span>
+                </div>
+                <div class="card-body">
+                  <p class="card-text text-muted mb-4">{{ model.description|default('Описание отсутствует', true)|truncate(100) }}</p>
+                  <div class="d-flex justify-content-between mb-3">
+                    <small class="text-muted">Создана: {{ model.created_at.strftime('%d.%m.%Y') }}</small>
+                    <small class="text-muted">Обновлена: {{ model.updated_at.strftime('%d.%m.%Y') }}</small>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span class="badge bg-primary">{{ model.training_documents.count() }} Документов</span>
+                    <span class="badge {{ 'bg-success' if model.is_active else 'bg-danger' }}">
+                      {{ 'Активна' if model.is_active else 'Неактивна' }}
+                    </span>
+                  </div>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                  <div class="btn-group w-100">
+                    <a href="{{ url_for('model_detail', model_id=model.id) }}" class="btn btn-outline-primary">
+                      <i class="bi bi-eye"></i> Посмотреть
+                    </a>
+                    <a href="{{ url_for('edit_model', model_id=model.id) }}" class="btn btn-outline-secondary">
+                      <i class="bi bi-pencil"></i> Редактировать
+                    </a>
+                    <a href="{{ url_for('train_ai_model', model_id=model.id) }}" class="btn btn-outline-success">
+                      <i class="bi bi-lightning-charge"></i> Обучить
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="col-12">
+            <div class="alert alert-info" role="alert">
+              <h4 class="alert-heading"><i class="bi bi-info-circle"></i> Нет моделей ИИ</h4>
+              <p>Вы ещё не создали ни одной модели ИИ. Модели позволяют настраивать знания и ответы ассистента.</p>
+              <hr>
+              <p class="mb-0">
+                <a href="{{ url_for('create_model') }}" class="btn btn-primary">
+                  <i class="bi bi-plus-lg"></i> Создать первую модель
+                </a>
+              </p>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      
+      <!-- Краткое руководство -->
+      <div class="row mt-5">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Краткое руководство: Работа с моделями ИИ</h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <div class="bg-primary-subtle p-2 rounded me-3">
+                      <i class="bi bi-1-circle fs-4 text-primary"></i>
+                    </div>
+                    <div>
+                      <h6>Создайте модель</h6>
+                      <p class="text-muted small">Начните с создания новой модели ИИ с описательным названием и назначением.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <div class="bg-primary-subtle p-2 rounded me-3">
+                      <i class="bi bi-2-circle fs-4 text-primary"></i>
+                    </div>
+                    <div>
+                      <h6>Добавьте обучающие документы</h6>
+                      <p class="text-muted small">Загрузите документы с информацией, которую вы хотите, чтобы ИИ изучил.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <div class="bg-primary-subtle p-2 rounded me-3">
+                      <i class="bi bi-3-circle fs-4 text-primary"></i>
+                    </div>
+                    <div>
+                      <h6>Добавьте вопросы и ответы</h6>
+                      <p class="text-muted small">Укажите ожидаемые вопросы и идеальные ответы для улучшения качества ответов ИИ.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <div class="bg-primary-subtle p-2 rounded me-3">
+                      <i class="bi bi-4-circle fs-4 text-primary"></i>
+                    </div>
+                    <div>
+                      <h6>Запустите обучение</h6>
+                      <p class="text-muted small">Обучите модель на ваших документах и парах вопросов/ответов.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <div class="bg-primary-subtle p-2 rounded me-3">
+                      <i class="bi bi-5-circle fs-4 text-primary"></i>
+                    </div>
+                    <div>
+                      <h6>Проверьте эффективность</h6>
+                      <p class="text-muted small">Посмотрите статистику модели, чтобы понять, как она работает.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <div class="bg-primary-subtle p-2 rounded me-3">
+                      <i class="bi bi-6-circle fs-4 text-primary"></i>
+                    </div>
+                    <div>
+                      <h6>Активируйте модель</h6>
+                      <p class="text-muted small">Как только будете довольны результатами — активируйте модель для использования в чатах.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+```

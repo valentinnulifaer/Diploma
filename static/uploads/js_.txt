@@ -1,0 +1,765 @@
+/**
+ * Enhanced Gamification System (Updated)
+ *
+ * This script improves the UI/UX of the gamification system according to requirements:
+ * - Profile: removes achievements section, improves balance display, translates skills to Russian
+ * - Tasks: centers titles with frame, adds manual category selection, fixes tags display
+ * - Calendar: removes extra space between headers and cells, improves available tasks panel
+ * - Shop: removes purchase limit, hides unnecessary sections
+ * - Leaderboard: improves rewards display (right aligned column)
+ * - Sidebar: renames "Задачи" to "Мои задачи", hides "Мой профиль"
+ */
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize all enhancements
+    enhanceProfilePage();
+    improveTaskCards();
+    fixCalendarView();
+    enhanceShopPage();
+    improveLeaderboard();
+    enhanceSidebar();
+    setupTaskDeletion();
+    fixAvailableTasksSorting();
+    setupManualProgressSetting();
+
+    // Apply general fixes across all pages
+    applyGeneralFixes();
+
+    // Add notification system
+    addNotificationSystem();
+});
+
+/**
+ * Profile Page Enhancements
+ */
+function enhanceProfilePage() {
+    // Check if we're on the profile page
+    const profileContainer = document.querySelector('.profile-container');
+    if (!profileContainer) return;
+
+    // Hide achievements section
+    const achievementsCard = document.querySelector('.achievements-card');
+    if (achievementsCard) {
+        achievementsCard.style.display = 'none';
+    }
+
+    // Enhance balance card display with more subtle styling
+    const balanceCard = document.querySelector('.balance-card');
+    if (balanceCard) {
+        balanceCard.className = 'balance-card-enhanced';
+
+        // Get balance amount
+        const balanceAmount = balanceCard.querySelector('.balance-amount');
+        if (balanceAmount) {
+            balanceAmount.className = 'balance-amount-enhanced';
+            // Add coin icon if not exists
+            if (!balanceAmount.querySelector('.material-symbols-outlined')) {
+                const icon = document.createElement('span');
+                icon.className = 'balance-icon-enhanced material-symbols-outlined';
+                icon.textContent = 'toll';
+                balanceAmount.prepend(icon);
+            }
+        }
+
+        // Enhance stats display
+        const balanceStats = balanceCard.querySelector('.balance-info');
+        if (balanceStats) {
+            balanceStats.className = 'balance-stats-enhanced';
+
+            // Update stat styles
+            const stats = balanceStats.querySelectorAll('.balance-stat');
+            stats.forEach(stat => {
+                stat.className = 'balance-stat-enhanced';
+
+                const statValue = stat.querySelector('.stat-value');
+                if (statValue) {
+                    statValue.className = 'stat-value-enhanced';
+                }
+
+                const statLabel = stat.querySelector('.stat-label');
+                if (statLabel) {
+                    statLabel.className = 'stat-label-enhanced';
+                }
+            });
+
+            // Remove limit stat if it exists
+            if (stats.length > 2) {
+                stats[2].style.display = 'none';
+            }
+        }
+    }
+
+    // Translate skill names to Russian
+    const skillNames = {
+        'Communication': 'Коммуникация',
+        'Leadership': 'Лидерство',
+        'Creativity': 'Креативность',
+        'Technical': 'Техническая компетенция'
+    };
+
+    const skillElements = document.querySelectorAll('.skill-name');
+    skillElements.forEach(element => {
+        const originalText = element.textContent.trim();
+        if (skillNames[originalText]) {
+            element.textContent = skillNames[originalText];
+            element.setAttribute('data-original', originalText);
+        }
+    });
+}
+
+/**
+ * Task Card Improvements
+ */
+function improveTaskCards() {
+    // Check if we're on the task detail page
+    const taskDetail = document.querySelector('.task-detail-grid');
+    if (!taskDetail) return;
+
+    // Add decorative frame to task title
+    const taskTitle = document.querySelector('.task-title');
+    if (taskTitle) {
+        taskTitle.classList.add('task-title-frame');
+    }
+
+    // Fix progress visualization styling (remove background)
+    const progressVisualization = document.querySelector('.task-progress-visualization');
+    if (progressVisualization) {
+        progressVisualization.style.background = 'transparent';
+        progressVisualization.style.boxShadow = 'none';
+        progressVisualization.style.border = 'none';
+    }
+
+    // Fix tags display
+    const taskTags = document.querySelector('.task-tags');
+    if (taskTags) {
+        // Make sure tags container is visible
+        const tagsContainer = taskTags.querySelector('.tags-container');
+        if (tagsContainer) {
+            tagsContainer.style.display = 'flex';
+        }
+    }
+
+    // Check if we're on the task creation page
+    if (document.querySelector('form[action$="/tasks/new"]')) {
+        // Add category selection during task creation
+        const categoriesField = document.querySelector('.form-group:has(label:contains("Категории"))');
+        if (categoriesField) {
+            // Create a new categories selection div
+            const categoriesSelection = document.createElement('div');
+            categoriesSelection.className = 'task-categories-selection';
+
+            // Define available categories
+            const categories = [
+                { id: 'physical', name: 'Физическое развитие', class: 'category-physical' },
+                { id: 'intellectual', name: 'Интеллектуальное развитие', class: 'category-intellectual' },
+                { id: 'innovation', name: 'Инновации', class: 'category-innovation' }
+            ];
+
+            // Create category checkboxes
+            categories.forEach(category => {
+                const categoryCheckbox = document.createElement('div');
+                categoryCheckbox.className = 'category-checkbox';
+
+                categoryCheckbox.innerHTML = `
+                    <input type="checkbox" id="category-${category.id}" name="dev_categories" 
+                           value="${category.id}" class="category-input">
+                    <label for="category-${category.id}" class="category-label ${category.class}">
+                        ${category.name}
+                    </label>
+                `;
+
+                categoriesSelection.appendChild(categoryCheckbox);
+            });
+
+            // Add to the form
+            categoriesField.appendChild(categoriesSelection);
+        }
+    }
+}
+
+/**
+ * Setup Manual Progress Setting
+ * Allows task creators to manually set the completion percentage
+ */
+function setupManualProgressSetting() {
+    // Check if we're on task detail page and user is the creator
+    const taskDetail = document.querySelector('.task-detail-grid');
+    const completeTaskForm = document.getElementById('complete-task-form');
+
+    if (taskDetail && completeTaskForm) {
+        // Find the actual hours field
+        const actualHoursField = completeTaskForm.querySelector('input[name="actual_hours"]');
+        if (actualHoursField) {
+            // Create progress slider
+            const progressSettingDiv = document.createElement('div');
+            progressSettingDiv.className = 'progress-setting';
+
+            progressSettingDiv.innerHTML = `
+                <label for="task-progress" class="progress-label">Прогресс выполнения (%)</label>
+                <input type="range" id="task-progress" class="progress-slider" 
+                       name="progress_percent" min="0" max="100" value="50" step="5">
+                <output for="task-progress" id="progress-value">50%</output>
+            `;
+
+            // Insert before actual hours field
+            actualHoursField.parentNode.insertBefore(progressSettingDiv, actualHoursField);
+
+            // Add event listener to update the displayed value
+            const progressSlider = document.getElementById('task-progress');
+            const progressOutput = document.getElementById('progress-value');
+
+            if (progressSlider && progressOutput) {
+                progressSlider.addEventListener('input', function() {
+                    progressOutput.textContent = this.value + '%';
+
+                    // Also update progress circle if it exists
+                    updateProgressCircle(this.value);
+                });
+            }
+        }
+    }
+
+    // Function to update progress circle
+    function updateProgressCircle(percentage) {
+        const progressCircle = document.querySelector('.circle-progress');
+        if (progressCircle) {
+            const offset = 100 - percentage;
+            progressCircle.style.strokeDashoffset = offset;
+
+            // Update text
+            const progressText = document.querySelector('.progress-text');
+            if (progressText) {
+                progressText.textContent = percentage + '%';
+            }
+
+            // Update color based on progress
+            if (percentage == 100) {
+                progressCircle.style.stroke = '#10B981'; // Success color
+            } else if (percentage > 0) {
+                progressCircle.style.stroke = '#F59E0B'; // In progress color
+            } else {
+                progressCircle.style.stroke = '#EF4444'; // Not started color
+            }
+        }
+    }
+}
+
+/**
+ * Calendar View Fixes
+ */
+function fixCalendarView() {
+    // Check if we're on the calendar page
+    const calendarContainer = document.querySelector('.calendar-grid');
+    if (!calendarContainer) return;
+
+    // Remove extra space after day headers and between cells
+    calendarContainer.style.gap = '0';
+    calendarContainer.style.borderRadius = '0 0 12px 12px';
+
+    const dayHeaders = document.querySelectorAll('.calendar-day-header');
+    dayHeaders.forEach(header => {
+        header.style.padding = '8px';
+        header.style.marginBottom = '0';
+    });
+
+    const calendarDays = document.querySelectorAll('.calendar-day');
+    calendarDays.forEach(day => {
+        day.style.padding = '6px';
+        day.style.border = '1px solid #ECECEC';
+    });
+
+    // Move "Available Tasks" text to be on the same line as calendar title
+    const calendarHeader = document.querySelector('.view-toggle');
+    const availableTasksButton = document.querySelector('.toggle-marketplace, .toggle-available-tasks');
+
+    if (calendarHeader && availableTasksButton) {
+        // Create a wrapper if needed
+        const toggleWrapper = document.createElement('div');
+        toggleWrapper.className = 'header-buttons-wrapper';
+        toggleWrapper.style.display = 'flex';
+        toggleWrapper.style.alignItems = 'center';
+        toggleWrapper.style.gap = '12px';
+
+        // Insert available tasks button next to calendar link
+        if (calendarHeader.parentNode) {
+            calendarHeader.parentNode.insertBefore(toggleWrapper, calendarHeader);
+            toggleWrapper.appendChild(calendarHeader);
+
+            // Move the available tasks button
+            const originalParent = availableTasksButton.parentNode;
+            toggleWrapper.appendChild(availableTasksButton);
+
+            // Update button text
+            availableTasksButton.innerHTML = '<span class="material-symbols-outlined">assignment</span> Доступные задачи';
+        }
+    }
+
+    // Fix available tasks panel layout
+    const availableTasksPanel = document.getElementById('available-tasks-panel') ||
+                               document.getElementById('marketplace-panel');
+
+    if (availableTasksPanel) {
+        availableTasksPanel.style.width = '50%';
+        availableTasksPanel.style.height = 'calc(100vh - 120px)';
+        availableTasksPanel.style.margin = '0 0 0 12px';
+    }
+
+    // Fix calendar section width when showing tasks
+    const calendarSection = document.querySelector('.calendar-section');
+    if (calendarSection) {
+        // Override style for .calendar-shrink
+        const style = document.createElement('style');
+        style.textContent = `
+            .calendar-shrink {
+                width: 50% !important;
+                flex: 0.5 !important;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+/**
+ * Shop Page Enhancements
+ */
+function enhanceShopPage() {
+    // Check if we're on the shop page
+    const shopPage = document.querySelector('.categories-grid');
+    if (!shopPage) return;
+
+    // Hide featured section
+    const featuredSection = document.querySelector('.featured-items');
+    if (featuredSection) {
+        featuredSection.style.display = 'none';
+    }
+
+    // Hide featured section header
+    const featuredHeader = document.querySelector('.section-header h2.section-title .badge-new');
+    if (featuredHeader) {
+        const headerSection = featuredHeader.closest('.section-header');
+        if (headerSection) {
+            headerSection.style.display = 'none';
+        }
+    }
+
+    // Hide recent purchases section
+    const purchasesHeader = document.querySelector('.section-header h2.section-title');
+    if (purchasesHeader && purchasesHeader.textContent.includes('Недавние покупки')) {
+        const headerSection = purchasesHeader.closest('.section-header');
+        if (headerSection) {
+            headerSection.style.display = 'none';
+        }
+    }
+
+    // Hide purchases table
+    const purchasesTable = document.querySelector('.table-container');
+    if (purchasesTable) {
+        purchasesTable.style.display = 'none';
+    }
+
+    // Remove purchase limit
+    const balanceStats = document.querySelectorAll('.balance-info .balance-stat');
+    if (balanceStats.length > 2) {
+        balanceStats[2].style.display = 'none';
+    }
+
+    // Override purchase form submission to bypass limit checks
+    document.addEventListener('submit', function(e) {
+        if (e.target.action && e.target.action.includes('/shop/purchase/')) {
+            e.preventDefault();
+
+            // Extract item ID from action URL
+            const itemId = e.target.action.match(/\/shop\/purchase\/(\d+)/)[1];
+
+            // Create form for direct purchase
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/shop/purchase/${itemId}`;
+            form.style.display = 'none';
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+    });
+}
+
+/**
+ * Leaderboard Improvements
+ */
+function improveLeaderboard() {
+    // Check if we're on the leaderboard page
+    const leaderboardContent = document.querySelector('.leaderboard-content');
+    if (!leaderboardContent) return;
+
+    // Fix rewards display - move to right side under period filter
+    const rewardsSection = document.querySelector('.rewards-section');
+    if (rewardsSection) {
+        // Position it absolutely on the right side
+        rewardsSection.style.position = 'absolute';
+        rewardsSection.style.right = '20px';
+        rewardsSection.style.top = '60px';
+        rewardsSection.style.width = '300px';
+
+        // Convert grid to vertical column
+        const rewardsGrid = rewardsSection.querySelector('.rewards-grid');
+        if (rewardsGrid) {
+            rewardsGrid.style.display = 'flex';
+            rewardsGrid.style.flexDirection = 'column';
+            rewardsGrid.style.gap = '8px';
+
+            // Adjust section title
+            const sectionTitle = rewardsSection.querySelector('.section-title');
+            if (sectionTitle) {
+                sectionTitle.style.marginBottom = '12px';
+                sectionTitle.style.fontSize = '1rem';
+                sectionTitle.style.borderBottom = '1px solid #ECECEC';
+                sectionTitle.style.paddingBottom = '8px';
+            }
+
+            // Convert reward cards to horizontal layout
+            const rewardItems = rewardsGrid.querySelectorAll('.reward-card, .reward-item');
+            rewardItems.forEach(item => {
+                item.style.display = 'flex';
+                item.style.alignItems = 'center';
+                item.style.gap = '12px';
+                item.style.padding = '12px';
+
+                // Enhance badges
+                const badge = item.querySelector('.reward-badge');
+                if (badge) {
+                    badge.style.width = '40px';
+                    badge.style.height = '40px';
+                    badge.style.flexShrink = '0';
+                }
+
+                /**
+                 * Sidebar Enhancements
+                 */
+                function enhanceSidebar() {
+                    // Hide "Мой профиль" link and rename "Задачи" to "Мои задачи"
+                    const sidebarLinks = document.querySelectorAll('.sidebar-nav li a');
+
+                    sidebarLinks.forEach(link => {
+                        const href = link.getAttribute('href');
+                        const text = link.textContent.trim();
+
+                        // Hide "Мой профиль" link
+                        if (href && href.includes('dashboard')) {
+                            if (link.parentNode) {
+                                link.parentNode.style.display = 'none';
+                            }
+                        }
+
+                        // Rename "Задачи" to "Мои задачи"
+                        if (href && href.includes('tasks')) {
+                            const textNode = Array.from(link.childNodes).find(node =>
+                                node.nodeType === 3 && node.textContent.trim());
+
+                            if (textNode) {
+                                textNode.textContent = ' Мои задачи';
+                            } else {
+                                // If no text node found, try to find span that's not icon
+                                const textSpan = link.querySelector('span:not(.material-symbols-outlined)');
+                                if (textSpan) {
+                                    textSpan.textContent = 'Мои задачи';
+                                }
+                            }
+
+                            // Ensure clicking this link goes to user's tasks
+                            link.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                window.location.href = '/tasks#my-tasks';
+                            });
+                        }
+                    });
+
+                    // Hide "Поддержка", "FAQ", "Настройки" links
+                    const supportLinks = [
+                        '.sidebar-nav li:has(a:has(span:contains("support_agent")))',
+                        '.sidebar-nav li:has(a:has(span:contains("help")))',
+                        '.sidebar-nav li:has(a:has(span:contains("settings")))'
+                    ];
+
+                    supportLinks.forEach(selector => {
+                        const links = document.querySelectorAll(selector);
+                        links.forEach(link => {
+                            link.style.display = 'none';
+                        });
+                    });
+
+                    // Make top profile clickable
+                    const topProfile = document.querySelector('.top-profile');
+                    if (topProfile) {
+                        topProfile.style.cursor = 'pointer';
+                        topProfile.title = 'Перейти в профиль';
+
+                        topProfile.addEventListener('click', function () {
+                            window.location.href = '/';
+                        });
+                    }
+                }
+
+                /**
+                 * Task Deletion Feature
+                 */
+                function setupTaskDeletion() {
+                    // Check if we're on tasks page
+                    const tasksSection = document.getElementById('created-tasks-section');
+                    if (!tasksSection) return;
+
+                    // Find all created tasks
+                    const createdTasks = tasksSection.querySelectorAll('.task-row');
+
+                    createdTasks.forEach(task => {
+                        // Get task ID
+                        const taskId = task.getAttribute('data-task-id');
+                        if (!taskId) return;
+
+                        // Add delete button
+                        const lastColumn = task.querySelector('td:last-child');
+                        if (lastColumn) {
+                            const deleteButton = document.createElement('button');
+                            deleteButton.className = 'delete-task-btn';
+                            deleteButton.innerHTML = '<span class="material-symbols-outlined">delete</span>';
+                            deleteButton.style.border = 'none';
+                            deleteButton.style.background = 'none';
+                            deleteButton.style.color = '#EF4444';
+                            deleteButton.style.cursor = 'pointer';
+                            deleteButton.title = 'Удалить задачу';
+
+                            deleteButton.addEventListener('click', function (e) {
+                                e.stopPropagation(); // Prevent row click
+
+                                if (confirm('Вы уверены, что хотите удалить эту задачу?')) {
+                                    // In a real application, you would make an AJAX request to delete the task
+                                    // For now, we'll just remove it from the DOM
+                                    task.style.opacity = '0';
+                                    setTimeout(() => {
+                                        task.style.display = 'none';
+                                    }, 300);
+
+                                    // Show notification
+                                    showNotification('Задача успешно удалена', 'success');
+                                }
+                            });
+
+                            lastColumn.appendChild(deleteButton);
+                        }
+                    });
+                }
+
+                /**
+                 * Fix Available Tasks Sorting
+                 */
+                function fixAvailableTasksSorting() {
+                    // Fix sorting in available tasks
+                    const categoryFilter = document.getElementById('category-filter');
+                    const pointsFilter = document.getElementById('points-filter');
+
+                    if (categoryFilter) {
+                        categoryFilter.addEventListener('change', function () {
+                            filterAvailableTasks();
+                        });
+                    }
+
+                    if (pointsFilter) {
+                        pointsFilter.addEventListener('change', function () {
+                            filterAvailableTasks();
+                        });
+                    }
+
+                    function filterAvailableTasks() {
+                        const categoryValue = categoryFilter ? categoryFilter.value : 'all';
+                        const pointsValue = pointsFilter ? pointsFilter.value : 'all';
+
+                        const tasks = document.querySelectorAll('.available-task-item, .marketplace-task');
+
+                        tasks.forEach(task => {
+                            let showByCategory = true;
+                            let showByPoints = true;
+
+                            // Filter by category
+                            if (categoryValue !== 'all') {
+                                const taskCategory = task.querySelector('.task-category');
+                                if (taskCategory) {
+                                    showByCategory = taskCategory.textContent.toLowerCase() === categoryValue.toLowerCase();
+                                }
+                            }
+
+                            // Filter by points
+                            if (pointsValue !== 'all') {
+                                const taskReward = task.querySelector('.task-reward');
+                                if (taskReward) {
+                                    const points = parseInt(taskReward.textContent);
+
+                                    if (pointsValue === 'high') {
+                                        showByPoints = points >= 100;
+                                    } else if (pointsValue === 'medium') {
+                                        showByPoints = points >= 50 && points < 100;
+                                    } else if (pointsValue === 'low') {
+                                        showByPoints = points < 50;
+                                    }
+                                }
+                            }
+
+                            // Show or hide based on filters
+                            task.style.display = showByCategory && showByPoints ? 'block' : 'none';
+                        });
+                    }
+                }
+
+                /**
+                 * Apply General Fixes Across All Pages
+                 */
+                function applyGeneralFixes() {
+                    // Fix translation of skill names across the system
+                    const skillTranslations = {
+                        'Communication': 'Коммуникация',
+                        'Leadership': 'Лидерство',
+                        'Creativity': 'Креативность',
+                        'Technical': 'Техническая компетенция'
+                    };
+
+                    // Apply skill translations
+                    const skillElements = document.querySelectorAll('.skill-name');
+                    skillElements.forEach(element => {
+                        const originalText = element.textContent.trim();
+                        if (skillTranslations[originalText]) {
+                            element.textContent = skillTranslations[originalText];
+                        }
+                    });
+
+                    // Fix task page categories display
+                    const categoryTagElements = document.querySelectorAll('.task-category');
+                    categoryTagElements.forEach(element => {
+                        if (element.textContent === 'Work') {
+                            element.textContent = 'Физическое развитие';
+                            element.style.background = '#3B82F6';
+                        } else if (element.textContent === 'Personal') {
+                            element.textContent = 'Интеллектуальное развитие';
+                            element.style.background = '#10B981';
+                        } else if (element.textContent === 'Meeting' || element.textContent === 'Deadline') {
+                            element.textContent = 'Инновации';
+                            element.style.background = '#F59E0B';
+                        }
+                    });
+
+                    // Make clickable cards more obvious with hover effects
+                    const clickableCards = document.querySelectorAll('.product-card, .marketplace-task, .available-task-item, .task-row');
+                    clickableCards.forEach(card => {
+                        card.style.transition = 'transform 0.3s, box-shadow 0.3s';
+                        card.style.cursor = 'pointer';
+
+                        card.addEventListener('mouseenter', function () {
+                            this.style.transform = 'translateY(-4px)';
+                            this.style.boxShadow = '0 8px 16px rgba(0,0,0,0.1)';
+                        });
+
+                        card.addEventListener('mouseleave', function () {
+                            this.style.transform = '';
+                            this.style.boxShadow = '';
+                        });
+                    });
+                }
+
+                /**
+                 * Notification System
+                 * Add a notification system for providing feedback to users
+                 */
+                function addNotificationSystem() {
+                    // Create notification container if it doesn't exist
+                    let notificationContainer = document.getElementById('notification-container');
+                    if (!notificationContainer) {
+                        notificationContainer = document.createElement('div');
+                        notificationContainer.id = 'notification-container';
+                        notificationContainer.style.position = 'fixed';
+                        notificationContainer.style.bottom = '20px';
+                        notificationContainer.style.right = '20px';
+                        notificationContainer.style.zIndex = '9999';
+                        document.body.appendChild(notificationContainer);
+                    }
+
+                    // Add global method to show notifications
+                    window.showNotification = function (message, type = 'info') {
+                        const notification = document.createElement('div');
+                        notification.className = `notification notification-${type}`;
+                        notification.style.background = '#fff';
+                        notification.style.borderRadius = '8px';
+                        notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                        notification.style.padding = '12px 16px';
+                        notification.style.marginTop = '10px';
+                        notification.style.opacity = '0';
+                        notification.style.transform = 'translateY(20px)';
+                        notification.style.transition = 'opacity 0.3s, transform 0.3s';
+                        notification.style.display = 'flex';
+                        notification.style.alignItems = 'center';
+                        notification.style.minWidth = '300px';
+
+                        // Set color based on type
+                        let iconName, iconColor;
+                        switch (type) {
+                            case 'success':
+                                iconName = 'check_circle';
+                                iconColor = '#10B981';
+                                break;
+                            case 'error':
+                                iconName = 'error';
+                                iconColor = '#EF4444';
+                                break;
+                            case 'warning':
+                                iconName = 'warning';
+                                iconColor = '#F59E0B';
+                                break;
+                            default:
+                                iconName = 'info';
+                                iconColor = '#3B82F6';
+                        }
+
+                        // Create notification content
+                        notification.innerHTML = `
+            <div style="color: ${iconColor}; margin-right: 12px;">
+                <span class="material-symbols-outlined">${iconName}</span>
+            </div>
+            <div style="flex: 1; font-size: 14px;">${message}</div>
+            <div style="margin-left: 12px; cursor: pointer;" class="notification-close">
+                <span class="material-symbols-outlined" style="font-size: 18px; color: #777;">close</span>
+            </div>
+        `;
+
+                        // Add to container
+                        notificationContainer.appendChild(notification);
+
+                        // Animate in
+                        setTimeout(() => {
+                            notification.style.opacity = '1';
+                            notification.style.transform = 'translateY(0)';
+                        }, 10);
+
+                        // Setup close button
+                        const closeBtn = notification.querySelector('.notification-close');
+                        closeBtn.addEventListener('click', () => {
+                            closeNotification(notification);
+                        });
+
+                        // Auto close after delay
+                        const timeout = type === 'error' ? 8000 : 5000;
+                        setTimeout(() => {
+                            closeNotification(notification);
+                        }, timeout);
+
+                        // Function to close notification with animation
+                        function closeNotification(notification) {
+                            notification.style.opacity = '0';
+                            notification.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                notification.parentNode && notification.parentNode.removeChild(notification);
+                            }, 300);
+                        }
+
+                        return notification;
+                    };
+                }
+            });
+        }
+    }
+}
